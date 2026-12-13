@@ -19,6 +19,7 @@ if ROOT_DIR not in sys.path:
 if PG_DIR not in sys.path:
     sys.path.insert(0, PG_DIR)
 
+from pptx_generator import loader
 from pptx_generator.constants import BIBLE_BOOKS
 from pptx_generator.loader import (
     estimate_slide_capacity,
@@ -190,6 +191,99 @@ class TestLoader(unittest.TestCase):
 
         # 5. 단일 절
         self.assertEqual(partition_verses(['1 태초에 하나님이 천지를 창조하시니라']), [[0]])
+
+
+KOR_DIR = os.path.join(ROOT_DIR, 'text_DB', '개역개정-text')
+ESV_FILE = os.path.join(ROOT_DIR, 'text_DB', 'ESV-text', 'ESV_cleaned.txt')
+
+
+@unittest.skipUnless(os.path.isdir(KOR_DIR) and os.path.isfile(ESV_FILE), '성경 데이터가 없습니다')
+class TestBibleData(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.kor = load_kor_bible(KOR_DIR, BIBLE_BOOKS)
+        cls.eng = parse_scripture_file(ESV_FILE)
+
+    def extract(self, ref, kor=True, eng=True):
+        return extract_with_canonical_labels(
+            self.kor if kor else None, self.eng if eng else None, [[ref]],
+            kor_font_size=28, eng_font_size=20,
+        )
+
+    def test_esv_verses_are_indexed_by_verse_number(self):
+        # 본문이 없는 절(마 17:21)이 있어도 뒤 절이 앞으로 밀리지 않아야 한다
+        for book, chapters in self.eng.items():
+            for ci, verses in enumerate(chapters):
+                for vi, verse in enumerate(verses):
+                    if verse:
+                        self.assertTrue(verse.startswith(f'{vi + 1} '), f'{book} {ci + 1}:{vi + 1} -> {verse[:20]}')
+
+    def test_omitted_esv_verse_does_not_shift_or_leave_blank_lines(self):
+        k, e = self.extract('마 17:20-22')
+        eng_text = '\n'.join(x[1] for x in e)
+        self.assertIn('22 As they were gathering in Galilee', eng_text)
+        self.assertNotIn('\n\n', eng_text)
+        self.assertNotIn('23 ', eng_text)
+        kor_text = '\n'.join(x[1] for x in k)
+        self.assertIn('22 ', kor_text)
+
+    def test_esv_none_marker_is_empty(self):
+        _, e = self.extract('마 18:10-12')
+        self.assertNotIn('(None)', '\n'.join(x[1] for x in e))
+
+    def test_kor_books_matched_by_filename(self):
+        self.assertEqual(len(self.kor), 66)
+        self.assertTrue(self.kor['요한계시록'][21][20].startswith('21 '))  # 계 22:21
+        self.assertIn('태초에', self.kor['창세기'][0][0])
+
+    def test_full_book_names_work_for_both_languages(self):
+        k, e = self.extract('창세기 1:1')
+        self.assertEqual(k[0][0], '창세기 1:1')
+        self.assertEqual(e[0][0], 'Gen 1:1')
+
+    def test_missing_references_raise_clear_errors(self):
+        cases = {
+            '창 51:1': '창세기는 50장까지 있습니다',
+            '창 1:99': '창세기 1장은 31절까지 있습니다',
+            '창 0:1': '장 번호는 1부터 시작합니다',
+            '창 1:0': '절 번호는 1부터 시작합니다',
+            '창 1:3-1': '앞 번호가 뒤 번호보다 큽니다',
+            '롬 17': '로마서는 16장까지 있습니다',
+        }
+        for ref, message in cases.items():
+            with self.subTest(ref=ref):
+                with self.assertRaises(ValueError) as ctx:
+                    self.extract(ref)
+                self.assertIn(message, str(ctx.exception))
+
+    def test_partially_missing_semicolon_group_raises(self):
+        with self.assertRaises(ValueError):
+            extract_with_canonical_labels(self.kor, self.eng, [['창 1:1; 창 51:1']])
+
+    def test_long_single_verse_is_split_in_both_languages(self):
+        # 에 8:9: ESV 20pt로 9줄 -> 텍스트박스 아래로 넘치므로 두 언어를 같은 장 수로 나눈다
+        k, e = self.extract('에 8:9')
+        self.assertEqual(len(k), len(e))
+        self.assertGreater(len(k), 1)
+        for (_, kt, _), (_, et, _) in zip(k, e):
+            self.assertTrue(kt.startswith('9 ') and et.startswith('9 '))
+            self.assertLessEqual(estimate_verse_lines(et, 20, True), loader._max_lines_per_slide(20, True))
+            self.assertLessEqual(estimate_verse_lines(kt, 28, False), loader._max_lines_per_slide(28, False))
+
+    def test_long_single_verse_is_split_in_single_language_mode(self):
+        k, e = self.extract('에 8:9', kor=False)
+        self.assertEqual(k, [])
+        self.assertGreater(len(e), 1)
+        for _, et, _ in e:
+            self.assertLessEqual(estimate_verse_lines(et, 20, True), loader._max_lines_per_slide(20, True))
+
+    def test_split_long_verse_keeps_all_words(self):
+        verse = self.eng['Est'][7][8]
+        parts = loader.split_long_verse(verse, 3, 20, True)
+        self.assertEqual(len(parts), 3)
+        rejoined = ' '.join(p.split(' ', 1)[1] for p in parts if p)
+        self.assertEqual(rejoined.split(), verse.split(' ', 1)[1].split())
 
 
 if __name__ == '__main__':

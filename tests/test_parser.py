@@ -92,11 +92,22 @@ class TestParser(unittest.TestCase):
         self.assertEqual(grouped[1], ["요 3:16"])
         self.assertEqual(grouped[2], ["시 23:1; 23:4"])
 
+        # 번호 없이 이어 쓴 줄은 줄 전체를 구절로 본다 (예전에는 첫 낱말 '요'가 잘려 나갔다)
+        self.assertEqual(parse_multi_refs_line("1. 창 1:1\n요 3:16"), [["창 1:1"], ["요 3:16"]])
+        self.assertEqual(parse_multi_refs_line("1.창 1:1"), [["창 1:1"]])
+
     def test_quote_parsing(self):
-        # 인용구 판별
+        # 인용구 판별 (<인용>, <인용구>, [인용], [인용구])
         self.assertTrue(is_quote_body("<인용> C.S. 루이스 / 순전한 기독교"))
         self.assertTrue(is_quote_body("<인용구> 명언"))
+        self.assertTrue(is_quote_body("[인용] C.S. 루이스 / 순전한 기독교"))
+        self.assertTrue(is_quote_body("[인용구] 명언"))
         self.assertFalse(is_quote_body("창 1:1"))
+        self.assertFalse(is_quote_body("<인용] 혼합 괄호"))
+
+        # 태그 제거
+        self.assertEqual(strip_quote_tag("[인용] C.S. 루이스 / 순전한 기독교"), "C.S. 루이스 / 순전한 기독교")
+        self.assertEqual(strip_quote_tag("[인용구] 명언"), "명언")
 
         # 제목 및 본문 분리
         title, body, emph = parse_quote_content("C.S. 루이스 / 순전한 기독교 '믿음' 굵게")
@@ -114,7 +125,12 @@ class TestParser(unittest.TestCase):
     def test_responsive_parsing(self):
         # 교독문 판별
         self.assertTrue(is_responsive_body("<교독문> 시편 23편"))
+        self.assertTrue(is_responsive_body("[교독문] 시편 23편"))
+        self.assertTrue(is_responsive_body("[교독문 시편 23편]"))
         self.assertFalse(is_responsive_body("창 1:1"))
+
+        title_bracket, _ = parse_responsive_item("[교독문 시편 23편]\n[인도] 테스트")
+        self.assertIn("시편 23편", title_bracket)
 
         text = """<교독문> 시편 23편
 [인도] 여호와는 나의 목자시니 내게 부족함이 없으리로다
@@ -137,12 +153,16 @@ class TestParser(unittest.TestCase):
 3. <교독문> 시편 1편
 [인도] 복 있는 사람은
 [회중] 악인들의 꾀를 따르지 아니하며
+4. [인용] C.S. 루이스 / 순전한 기독교
+[인용] 번호 없는 인용 / 본문
 """
         items = split_items(raw_text)
-        self.assertEqual(len(items), 3)
+        self.assertEqual(len(items), 5)
         self.assertEqual(items[0][0], 'verse')
         self.assertEqual(items[1][0], 'quote')
         self.assertEqual(items[2][0], 'responsive')
+        self.assertEqual(items[3], ('quote', 'C.S. 루이스 / 순전한 기독교'))
+        self.assertEqual(items[4], ('quote', '번호 없는 인용 / 본문'))
 
     def test_book_abbr_map_eng_natural_abbreviations(self):
         # 66권 전체 매핑 존재 확인

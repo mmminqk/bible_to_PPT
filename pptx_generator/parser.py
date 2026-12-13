@@ -7,18 +7,11 @@ pptx_generator.parser
 
 import re
 import unicodedata
-try:
-    from .constants import (
-        EMPHASIS_BOLD,
-        EMPHASIS_UNDERLINE,
-        EMPHASIS_PATTERN,
-    )
-except (ImportError, ValueError):
-    from constants import (
-        EMPHASIS_BOLD,
-        EMPHASIS_UNDERLINE,
-        EMPHASIS_PATTERN,
-    )
+from .constants import (
+    EMPHASIS_BOLD,
+    EMPHASIS_UNDERLINE,
+    EMPHASIS_PATTERN,
+)
 
 # ─── 개역개정 성경 약어 매핑 ──────────────────────────────────────────────────
 BOOK_ABBR_MAP_KOR = {
@@ -37,6 +30,9 @@ BOOK_ABBR_MAP_KOR = {
     '히': '히브리서', '약': '야고보서', '벧전': '베드로전서', '벧후': '베드로후서',
     '요일': '요한일서', '요이': '요한이서', '요삼': '요한삼서', '유': '유다서', '계': '요한계시록',
 }
+
+# 전체 이름 -> 약어 (예: '창세기' -> '창'). 사용자가 '창세기 1:1'처럼 전체 이름을 써도 찾을 수 있게 한다.
+BOOK_FULLNAME_TO_ABBR = {full: abbr for abbr, full in BOOK_ABBR_MAP_KOR.items()}
 
 # ─── ESV 성경 약어 매핑 (자연스러운 표준 표기: SBL / ESV 표준) ───────────────────
 BOOK_ABBR_MAP_ENG = {
@@ -109,8 +105,8 @@ REF_PATTERN_CHAP   = re.compile(r'^([가-힣]+)\s*(\d+)$')   # 장 번호만 (�
 CROSS_CHAP_PATTERN = re.compile(r'^([가-힣]+)\s*(\d+):(\d+)-(\d+):(\d+)')
 
 QUOTE_TAG          = unicodedata.normalize('NFC', '<인용>')
-QUOTE_PATTERN      = re.compile(r'^<\s*(?:인용|인용구)\s*>', re.UNICODE)
-RESPONSIVE_PATTERN = re.compile(r'^<\s*교독문(?:\s+(.*?))?\s*>', re.UNICODE)
+QUOTE_PATTERN      = re.compile(r'^(?:<\s*(?:인용|인용구)\s*>|\[\s*(?:인용|인용구)\s*\])', re.UNICODE)
+RESPONSIVE_PATTERN = re.compile(r'^(?:<\s*교독문(?:\s+(.*?))?\s*>|\[\s*교독문(?:\s+(.*?))?\s*\])', re.UNICODE)
 
 ROLE_LEADER_PAT = re.compile(r'^(?:\[(?:인도|인도자)\]|\((?:인도|인도자)\)|<(?:인도|인도자)>|(?:인도|인도자)\s*:)\s*(.*)$', re.UNICODE)
 ROLE_CONG_PAT   = re.compile(r'^(?:\[(?:회중|성도|교인)\]|\((?:회중|성도|교인)\)|<(?:회중|성도|교인)>|(?:회중|성도|교인)\s*:)\s*(.*)$', re.UNICODE)
@@ -217,10 +213,11 @@ def parse_multi_refs_line(text):
     """
     grouped = []
     for line in text.strip().splitlines():
-        parts = line.strip().split(' ', 1)
-        if len(parts) < 2:
+        # 앞의 '번호.'만 떼어 낸다. 번호가 없는 줄(항목에 이어 쓴 줄)은 줄 전체를 구절로 본다.
+        body = re.sub(r'^\s*\d+\.\s*', '', line).strip()
+        if not body:
             continue
-        items = re.split(r'\t| {4,}', parts[1])
+        items = re.split(r'\t| {4,}', body)
         refs = [r.strip() for r in items if r.strip()]
         if refs:
             grouped.append(refs)
@@ -348,7 +345,7 @@ def parse_responsive_item(body):
     content_lines = lines
 
     if m:
-        inside = (m.group(1) or '').strip()
+        inside = (m.group(1) or m.group(2) or '').strip()
         outside = RESPONSIVE_PATTERN.sub('', first_line).strip()
         title_extra = inside or outside
         content_lines = lines[1:]
@@ -427,7 +424,7 @@ def split_items(raw_text):
         if re.match(r'^\d+\.', line_stripped):
             _flush(current_lines)
             current_lines = [line]
-        elif not current_lines and (is_responsive_body(line_stripped) or is_quote_body(line_stripped)):
+        elif is_responsive_body(line_stripped) or is_quote_body(line_stripped):
             _flush(current_lines)
             current_lines = [line]
         else:

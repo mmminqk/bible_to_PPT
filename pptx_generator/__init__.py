@@ -55,23 +55,34 @@ from .loader import (
     should_unify_chunk,
     merge_labels,
     extract_with_canonical_labels,
+    describe_missing_ref,
 )
 
-from .generator import (
-    hex_to_rgb,
-    duplicate_slide_with_blank_layout,
-    move_slide,
-    insert_black_slides,
-    detect_shape_mapping,
-    add_scripture_to_ppt,
-)
+# generator / pptx_merger는 python-pptx를 불러오므로(약 0.4초) 실제로 쓸 때 불러온다.
+# 구절 파싱·미리보기만 할 때는 python-pptx를 읽지 않는다.
+_LAZY_EXPORTS = {
+    'hex_to_rgb': 'generator',
+    'duplicate_slide_with_blank_layout': 'generator',
+    'move_slide': 'generator',
+    'insert_black_slides': 'generator',
+    'detect_shape_mapping': 'generator',
+    'add_scripture_to_ppt': 'generator',
+    'get_slide_tags': 'pptx_merger',
+    'scan_template_slots': 'pptx_merger',
+    'is_scripture_tag': 'pptx_merger',
+    'merge_worship_ppt': 'pptx_merger',
+}
 
-from .pptx_merger import (
-    get_slide_tags,
-    scan_template_slots,
-    is_scripture_tag,
-    merge_worship_ppt,
-)
+
+def __getattr__(name):
+    module_name = _LAZY_EXPORTS.get(name)
+    if module_name is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    import importlib
+    value = getattr(importlib.import_module(f'.{module_name}', __name__), name)
+    globals()[name] = value
+    return value
+
 
 __all__ = [
     # constants
@@ -89,7 +100,7 @@ __all__ = [
     'lookup_cross_chapter_verses', 'estimate_slide_capacity',
     'estimate_verse_lines', 'estimate_chunk_height_pt', 'partition_verses',
     'extract_passages_grouped', 'extract_passages_grouped_eng', 'extract_passages_synchronized',
-    'should_unify_chunk', 'merge_labels', 'extract_with_canonical_labels',
+    'should_unify_chunk', 'merge_labels', 'extract_with_canonical_labels', 'describe_missing_ref',
     # generator
     'hex_to_rgb', 'duplicate_slide_with_blank_layout', 'move_slide',
     'insert_black_slides', 'detect_shape_mapping', 'add_scripture_to_ppt',

@@ -12,40 +12,21 @@ import math
 import pickle
 from collections import defaultdict
 
-try:
-    from .constants import (
-        EMPHASIS_PATTERN,
-    )
-    from .parser import (
-        BOOK_ABBR_MAP_KOR,
-        BOOK_ABBR_MAP_ENG,
-        BOOK_DB_KEY_MAP_ENG,
-        ESV_DISPLAY_TO_RAW,
-        ESV_RAW_TO_DISPLAY,
-        REF_PATTERN,
-        REF_PATTERN_CHAP,
-        CROSS_CHAP_PATTERN,
-        parse_emphasis_from_ref,
-        parse_passages,
-        expand_ref_group,
-    )
-except (ImportError, ValueError):
-    from constants import (
-        EMPHASIS_PATTERN,
-    )
-    from parser import (
-        BOOK_ABBR_MAP_KOR,
-        BOOK_ABBR_MAP_ENG,
-        BOOK_DB_KEY_MAP_ENG,
-        ESV_DISPLAY_TO_RAW,
-        ESV_RAW_TO_DISPLAY,
-        REF_PATTERN,
-        REF_PATTERN_CHAP,
-        CROSS_CHAP_PATTERN,
-        parse_emphasis_from_ref,
-        parse_passages,
-        expand_ref_group,
-    )
+from .constants import EMPHASIS_PATTERN
+from .parser import (
+    BOOK_ABBR_MAP_KOR,
+    BOOK_ABBR_MAP_ENG,
+    BOOK_DB_KEY_MAP_ENG,
+    BOOK_FULLNAME_TO_ABBR,
+    ESV_DISPLAY_TO_RAW,
+    ESV_RAW_TO_DISPLAY,
+    REF_PATTERN,
+    REF_PATTERN_CHAP,
+    CROSS_CHAP_PATTERN,
+    parse_emphasis_from_ref,
+    parse_passages,
+    expand_ref_group,
+)
 
 
 # ─── 경로 유틸리티 ───────────────────────────────────────────────────────────
@@ -61,6 +42,17 @@ def absolute_path(file_path):
 
 
 # ─── pkl 캐시 유틸리티 ──────────────────────────────────────────────────────
+# 데이터 구조나 파싱 규칙이 바뀌면 올린다. 파일 이름에 들어가므로 예전 캐시는 쓰이지 않는다.
+#   v2: ESV 절을 절 번호 위치에 저장 (빈 절/누락 절 때문에 뒤 절이 밀리던 문제 수정),
+#       개역개정 파일을 파일 이름의 책 이름으로 매칭
+#   v3: ESV 절 번호를 개역개정 체계에 맞춤 (_ESV_TO_KOR_VERSIFICATION)
+CACHE_VERSION = 3
+
+
+def _cache_path(directory, name):
+    return os.path.join(directory, f'_cache_{name}_v{CACHE_VERSION}.pkl')
+
+
 def _is_cache_valid(pkl_path, *source_paths):
     """pkl 파일이 존재하고 모든 소스 파일보다 최신이면 True."""
     if not os.path.exists(pkl_path):
@@ -70,13 +62,26 @@ def _is_cache_valid(pkl_path, *source_paths):
 
 
 def _load_pkl(pkl_path):
-    with open(pkl_path, 'rb') as f:
-        return pickle.load(f)
+    """캐시를 읽는다. 손상되었거나 읽을 수 없으면 None."""
+    try:
+        with open(pkl_path, 'rb') as f:
+            return pickle.load(f)
+    except Exception:
+        return None
 
 
 def _save_pkl(pkl_path, data):
-    with open(pkl_path, 'wb') as f:
-        pickle.dump(data, f)
+    """캐시를 임시 파일에 쓴 뒤 교체한다 (동시에 읽는 프로세스가 반쯤 쓴 파일을 보지 않도록)."""
+    tmp_path = f'{pkl_path}.{os.getpid()}.tmp'
+    try:
+        with open(tmp_path, 'wb') as f:
+            pickle.dump(data, f, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(tmp_path, pkl_path)
+    except Exception:
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
 
 
 # ─── 성경 데이터 로딩 ────────────────────────────────────────────────────────
@@ -88,6 +93,30 @@ def read_files_in_directory(directory):
             with open(os.path.join(directory, filename), 'r', encoding='utf-8') as f:
                 contents.append(f.read())
     return contents
+
+
+def _book_name_from_filename(filename):
+    """'1-01창세기.txt' -> '창세기'"""
+    stem = os.path.splitext(filename)[0]
+    return re.sub(r'^[\d\s._-]+', '', stem).strip()
+
+
+def _read_kor_books(directory, bible_books):
+    """
+    {책 이름: 원문 텍스트}를 만든다.
+    파일 이름에 책 이름이 들어 있으면(예: '1-01창세기.txt') 그 이름으로 짝짓고,
+    그렇지 않은 파일 구성이면 예전처럼 정렬 순서대로 bible_books와 짝짓는다.
+    """
+    filenames = [f for f in sorted(os.listdir(directory)) if f.endswith('.txt')]
+    names = [_book_name_from_filename(f) for f in filenames]
+    known = set(bible_books)
+    if not all(n in known for n in names):
+        names = list(bible_books)
+    books = {}
+    for name, filename in zip(names, filenames):
+        with open(os.path.join(directory, filename), 'r', encoding='utf-8') as f:
+            books[name] = f.read()
+    return books
 
 
 def split_and_format_verses(bible_dict):
@@ -109,31 +138,22 @@ def split_and_format_verses(bible_dict):
 
 def load_kor_bible(directory, bible_books):
     """
-    개역개정 성경 로드.
-    - PyInstaller 환경: sys._MEIPASS/bible_cache/_cache_kor.pkl 직접 로드
-    - 일반 환경: directory/_cache_kor.pkl 캐시 사용 (txt 수정 시 재파싱)
+    개역개정 성경 로드. directory/_cache_kor_v{N}.pkl 캐시를 쓰고, txt가 바뀌면 다시 파싱한다.
+    반환: {책 이름: [[절 문자열, ...] (장별), ...]}
     """
-    if getattr(sys, 'frozen', False):
-        bundled = os.path.join(sys._MEIPASS, 'bible_cache', '_cache_kor.pkl')
-        if os.path.exists(bundled):
-            return _load_pkl(bundled)
-
-    pkl_path = os.path.join(directory, '_cache_kor.pkl')
+    pkl_path = _cache_path(directory, 'kor')
     txt_files = [
         os.path.join(directory, f)
         for f in sorted(os.listdir(directory))
         if f.endswith('.txt')
     ]
     if _is_cache_valid(pkl_path, *txt_files):
-        return _load_pkl(pkl_path)
+        cached = _load_pkl(pkl_path)
+        if isinstance(cached, dict):
+            return cached
 
-    texts = read_files_in_directory(directory)
-    bible_dict = dict(zip(bible_books, texts))
-    formatted = split_and_format_verses(bible_dict)
-    try:
-        _save_pkl(pkl_path, formatted)
-    except Exception:
-        pass
+    formatted = split_and_format_verses(_read_kor_books(directory, bible_books))
+    _save_pkl(pkl_path, formatted)
     return formatted
 
 
@@ -162,62 +182,198 @@ def _get_chapter_data(data, book_name):
     return []
 
 
+# ESV 원문에서 '본문 없음'을 뜻하는 표기 (예: Mat 18:11 (None)). 빈 절로 취급한다.
+_ESV_EMPTY_MARKERS = {'', '(None)', '(none)', '(Empty)'}
+
+# 개역개정과 ESV의 절 번호 체계가 다른 곳. 구절 주소는 개역개정 번호로 입력되므로
+# ESV 쪽을 개역개정 번호에 맞춰 다시 묶는다: {(ESV 책, 장): {개역개정 절: (합칠 ESV 절, ...)}}
+#   고후 13:  개역개정 11절 = ESV 11-12절 (입맞춤 문안까지), 12절 = ESV 13절, 13절(축도) = ESV 14절, 14절 없음
+_ESV_TO_KOR_VERSIFICATION = {
+    ('2Co', 13): {11: (11, 12), 12: (13,), 13: (14,), 14: ()},
+}
+
+
+def _apply_kor_versification(raw):
+    """raw[book][chap][verse] = text 형태의 ESV 데이터를 개역개정 절 번호로 다시 묶는다."""
+    for (book, chap), mapping in _ESV_TO_KOR_VERSIFICATION.items():
+        verses = raw.get(book, {}).get(chap)
+        if not verses:
+            continue
+        original = dict(verses)
+        for kor_v, esv_vs in mapping.items():
+            parts = [original.get(v, '') for v in esv_vs]
+            verses[kor_v] = ' '.join(t for t in parts if t not in _ESV_EMPTY_MARKERS)
+
+
 def parse_scripture_file(file_path):
     """
-    ESV 성경 텍스트 파일 로드.
-    - PyInstaller 환경: sys._MEIPASS/bible_cache/_cache_esv.pkl 로드
-    - 일반 환경: 같은 폴더의 _cache_esv.pkl 캐시 사용
+    ESV 성경 텍스트 파일 로드. 같은 폴더의 _cache_esv_v{N}.pkl 캐시를 쓴다.
+
+    각 절은 리스트의 (절 번호 - 1) 위치에 놓인다. 본문이 없는 절(ESV가 생략한 절, 예: 마 17:21)이나
+    원문 파일에 빠진 절은 빈 문자열('')로 두어, 뒤따르는 절이 앞으로 밀리지 않게 한다.
     """
-    if getattr(sys, 'frozen', False):
-        bundled = os.path.join(sys._MEIPASS, 'bible_cache', '_cache_esv.pkl')
-        if os.path.exists(bundled):
-            cached = _load_pkl(bundled)
+    pkl_path = _cache_path(os.path.dirname(file_path), 'esv')
+    if _is_cache_valid(pkl_path, file_path):
+        cached = _load_pkl(pkl_path)
+        if isinstance(cached, dict):
             _ensure_esv_aliases(cached)
             return cached
 
-    pkl_path = os.path.join(os.path.dirname(file_path), '_cache_esv.pkl')
-    if _is_cache_valid(pkl_path, file_path):
-        cached = _load_pkl(pkl_path)
-        _ensure_esv_aliases(cached)
-        return cached
-
-    pattern = re.compile(r'^([A-Za-z0-9]+\.?)\s+(\d+):(\d+)\s+(.*)')
-    raw = defaultdict(lambda: defaultdict(list))
+    pattern = re.compile(r'^([A-Za-z0-9]+\.?)\s+(\d+):(\d+)(?:\s+(.*))?$')
+    raw = defaultdict(lambda: defaultdict(dict))
     with open(file_path, 'r', encoding='utf-8') as f:
         for line in f:
             m = pattern.match(line.strip())
             if m:
                 book, chap, verse, text = m.groups()
-                raw[book][int(chap)].append(f"{verse} {text.strip()}")
+                raw[book][int(chap)][int(verse)] = (text or '').strip()
+    _apply_kor_versification(raw)
+
+    def _chapter_list(verses):
+        if not verses:
+            return []
+        return [
+            f"{v} {verses[v]}" if verses.get(v, '') not in _ESV_EMPTY_MARKERS else ''
+            for v in range(1, max(verses) + 1)
+        ]
 
     result = {
-        book: [chapters.get(i, []) for i in range(1, max(chapters) + 1)]
+        book: [_chapter_list(chapters.get(i, {})) for i in range(1, max(chapters) + 1)]
         for book, chapters in raw.items()
     }
     _ensure_esv_aliases(result)
-    try:
-        _save_pkl(pkl_path, result)
-    except Exception:
-        pass
+    _save_pkl(pkl_path, result)
     return result
 
 
 # ─── 구절 조회 내부 헬퍼 ───────────────────────────────────────────────────
+def _compress_verse_nums(nums):
+    """[14,22,23,24,25] -> '14, 22-25' (연속 구간을 범위로 압축)."""
+    parts = []
+    i = 0
+    while i < len(nums):
+        j = i
+        while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1:
+            j += 1
+        parts.append(f"{nums[i]}-{nums[j]}" if j > i else str(nums[i]))
+        i = j + 1
+    return ', '.join(parts)
+
+
+def _rebuild_chunk_label(label, chunk_verses):
+    """단일 장 라벨('책 장:...')을 청크에 포함된 절 번호 기준으로 재생성. 불가하면 None."""
+    m = re.match(r'^([^\n:]+\s+\d+):', label)
+    if not m or not chunk_verses:
+        return None
+    nums = []
+    for v in chunk_verses:
+        tok = v.split()[0] if v.split() else ''
+        if tok.isdigit():
+            nums.append(int(tok))
+    if not nums:
+        return None
+    return f"{m.group(1)}:{_compress_verse_nums(nums)}\n"
+
+
 def _resolve_verse_nums(verses_str):
-    """'1-3' 또는 '1,3' 또는 '1' 형태의 절 범위를 숫자 리스트와 라벨 접미사로 변환."""
+    """'1-3', '1,3', '14, 22-25' 등 쉼표/범위 혼합 절 표기를 숫자 리스트와 라벨 접미사로 변환."""
     verses_str = verses_str.strip()
+    nums = []
     try:
-        if '-' in verses_str:
-            start, end = map(int, verses_str.split('-', 1))
-            return list(range(start, end + 1)), f"{start}-{end}"
-        elif ',' in verses_str:
-            nums = [int(v.strip()) for v in verses_str.split(',')]
-            return nums, ','.join(map(str, nums))
-        else:
-            v = int(verses_str)
-            return [v], str(v)
+        for tok in (t.strip() for t in verses_str.split(',')):
+            if not tok:
+                continue
+            m = re.match(r'^(\d+)\s*-\s*(\d+)$', tok)
+            if m:
+                start, end = int(m.group(1)), int(m.group(2))
+                if start > end:
+                    raise _RangeOrderError(tok)
+                nums.extend(range(start, end + 1))
+            else:
+                nums.append(int(tok))
+    except _RangeOrderError as e:
+        raise ValueError(f"절 범위의 앞 번호가 뒤 번호보다 큽니다: '{e}'") from None
     except ValueError:
+        raise ValueError(f"절 번호를 파싱할 수 없습니다: '{verses_str}'") from None
+    if not nums:
         raise ValueError(f"절 번호를 파싱할 수 없습니다: '{verses_str}'")
+    return nums, _compress_verse_nums(nums)
+
+
+class _RangeOrderError(Exception):
+    pass
+
+
+def _resolve_book(abbr, book_map):
+    """약어('창') 또는 전체 이름('창세기')을 book_map의 책 이름으로 바꾼다. 모르면 그대로 돌려준다."""
+    if abbr in book_map:
+        return book_map[abbr]
+    short = BOOK_FULLNAME_TO_ABBR.get(abbr)
+    if short and short in book_map:
+        return book_map[short]
+    return abbr
+
+
+def _join_verses(verses):
+    """빈 절(ESV 생략 절 등)을 빼고 줄바꿈으로 잇는다."""
+    return '\n'.join(v for v in verses if v and v.strip())
+
+
+def _topic_particle(word):
+    """받침 유무에 따라 '은'/'는'을 고른다. 한글로 끝나지 않으면 '은(는)'."""
+    if not word:
+        return '은(는)'
+    code = ord(word[-1]) - 0xAC00
+    if not 0 <= code <= 11171:
+        return '은(는)'
+    return '은' if code % 28 else '는'
+
+
+def describe_missing_ref(data, ref, book_map):
+    """
+    구절을 찾지 못한 이유를 사용자에게 보여 줄 문장으로 만든다.
+    예: '창세기는 50장까지 있습니다', '창세기 1장은 31절까지 있습니다'
+    """
+    clean, _ = parse_emphasis_from_ref(ref)
+    clean = clean.strip()
+    try:
+        passages = parse_passages(clean) if ';' in clean else [clean]
+    except ValueError as e:
+        return str(e)
+
+    for p in passages:
+        p = p.strip()
+        m_cross = CROSS_CHAP_PATTERN.match(p)
+        m = m_cross or REF_PATTERN.match(p) or REF_PATTERN_CHAP.match(p)
+        if not m:
+            return f"'{p}'를 구절 주소로 읽을 수 없습니다"
+        abbr, chapter = m.group(1), int(m.group(2))
+        book = _resolve_book(abbr, book_map)
+        chapters = _get_chapter_data(data, book)
+        if not chapters:
+            return f"'{abbr}'은(는) 알 수 없는 성경 약어입니다"
+
+        if m_cross:
+            ch_checks = [(chapter, int(m_cross.group(3))), (int(m_cross.group(4)), int(m_cross.group(5)))]
+        elif m.re is REF_PATTERN:
+            try:
+                nums, _ = _resolve_verse_nums(m.group(3))
+            except ValueError as e:
+                return str(e)
+            ch_checks = [(chapter, max(nums))]
+        else:
+            ch_checks = [(chapter, None)]
+
+        for ch, verse in ch_checks:
+            if ch < 1:
+                return "장 번호는 1부터 시작합니다"
+            if ch > len(chapters):
+                return f"{book}{_topic_particle(book)} {len(chapters)}장까지 있습니다"
+            if verse is not None and verse < 1:
+                return "절 번호는 1부터 시작합니다"
+            if verse is not None and verse > len(chapters[ch - 1]):
+                return f"{book} {ch}장은 {len(chapters[ch - 1])}절까지 있습니다"
+    return f"'{clean}' 구절을 찾을 수 없습니다"
 
 
 def lookup_cross_chapter_verses(bible_data, book_name, ch1, v1, ch2, v2):
@@ -229,7 +385,7 @@ def lookup_cross_chapter_verses(bible_data, book_name, ch1, v1, ch2, v2):
     for ch in range(int(ch1), int(ch2) + 1):
         chap_idx = ch - 1
         chap_data = _get_chapter_data(bible_data, book_name)
-        if chap_idx >= len(chap_data) or not chap_data[chap_idx]:
+        if chap_idx < 0 or chap_idx >= len(chap_data) or not chap_data[chap_idx]:
             continue
         verses_in_chap = chap_data[chap_idx]
 
@@ -242,10 +398,8 @@ def lookup_cross_chapter_verses(bible_data, book_name, ch1, v1, ch2, v2):
         else:
             start_v, end_v = 1, len(verses_in_chap)
 
-        texts = []
-        for v in range(start_v, min(end_v, len(verses_in_chap)) + 1):
-            texts.append(verses_in_chap[v - 1])
-        if texts:
+        texts = [verses_in_chap[v - 1] for v in range(max(start_v, 1), min(end_v, len(verses_in_chap)) + 1)]
+        if any(texts):
             label_verses = str(start_v) if start_v == end_v else f"{start_v}-{end_v}"
             label = f"{book_name} {ch}:{label_verses}\n"
             results.append((label, texts))
@@ -253,30 +407,43 @@ def lookup_cross_chapter_verses(bible_data, book_name, ch1, v1, ch2, v2):
 
 
 def _lookup_verses(data, abbr, chapter, verses_str, book_map):
-    book = book_map.get(abbr, abbr)
+    book = _resolve_book(abbr, book_map)
     chapter_idx = int(chapter) - 1
     chapter_data = _get_chapter_data(data, book)
-    if chapter_idx >= len(chapter_data):
-        return None
+    if chapter_idx < 0 or chapter_idx >= len(chapter_data):
+        return []
 
     chapter_content = chapter_data[chapter_idx]
     verse_nums, label_suffix = _resolve_verse_nums(verses_str)
-    texts = [chapter_content[v - 1] for v in verse_nums if v <= len(chapter_content)]
-    if not texts:
-        return None
+    valid = [v for v in verse_nums if 1 <= v <= len(chapter_content)]
+    if not any(chapter_content[v - 1] for v in valid):
+        return []
 
-    return f"{book} {chapter}:{label_suffix}\n", texts
+    # 서로 이어지지 않는 구절(예: 14, 22-25)은 별도 항목(슬라이드)으로 분리
+    segments, cur = [], [valid[0]]
+    for v in valid[1:]:
+        if v == cur[-1] + 1:
+            cur.append(v)
+        else:
+            segments.append(cur)
+            cur = [v]
+    segments.append(cur)
+
+    return [
+        (f"{book} {chapter}:{_compress_verse_nums(seg)}\n", [chapter_content[v - 1] for v in seg])
+        for seg in segments
+    ]
 
 
 def _lookup_whole_chapter(data, abbr, chapter, book_map):
     """장 전체 구절을 (label, [절텍스트]) 형식으로 반환."""
-    book = book_map.get(abbr, abbr)
+    book = _resolve_book(abbr, book_map)
     chapter_idx = int(chapter) - 1
     chapter_data = _get_chapter_data(data, book)
-    if chapter_idx >= len(chapter_data):
+    if chapter_idx < 0 or chapter_idx >= len(chapter_data):
         return []
     verses = chapter_data[chapter_idx]
-    if not verses:
+    if not any(verses):
         return []
     label = f"{book} {chapter}:1-{len(verses)}\n"
     return [(label, verses)]
@@ -295,14 +462,12 @@ def _extract_ref(data, ref, book_map):
             m_cross = CROSS_CHAP_PATTERN.match(p.strip())
             if m_cross:
                 book, ch1, v1, ch2, v2 = m_cross.groups()
-                real_book = book_map.get(book, book)
+                real_book = _resolve_book(book, book_map)
                 results.extend(lookup_cross_chapter_verses(data, real_book, ch1, v1, ch2, v2))
                 continue
             m = REF_PATTERN.match(p)
             if m:
-                item = _lookup_verses(data, *m.groups(), book_map)
-                if item:
-                    results.append(item)
+                results.extend(_lookup_verses(data, *m.groups(), book_map))
                 continue
             m_chap = REF_PATTERN_CHAP.match(p.strip())
             if m_chap:
@@ -313,14 +478,13 @@ def _extract_ref(data, ref, book_map):
     m_cross = CROSS_CHAP_PATTERN.match(clean_ref.strip())
     if m_cross:
         book, ch1, v1, ch2, v2 = m_cross.groups()
-        real_book = book_map.get(book, book)
+        real_book = _resolve_book(book, book_map)
         return lookup_cross_chapter_verses(data, real_book, ch1, v1, ch2, v2)
 
     # 책+장+절 형식
     m = REF_PATTERN.match(clean_ref.strip())
     if m:
-        item = _lookup_verses(data, *m.groups(), book_map)
-        return [item] if item else []
+        return _lookup_verses(data, *m.groups(), book_map)
 
     # 책+장 형식 (장 전체)
     m_chap = REF_PATTERN_CHAP.match(clean_ref.strip())
@@ -352,6 +516,12 @@ KOR_CEILING_HEIGHT_PT = 268.0  # 탄력적 물리 상한 (7줄 5단락까지 허
 
 ENG_TARGET_HEIGHT_PT  = 209.0  # 평상시 영문 목표 채움 높이 (영어 18pt 기준 최대 8줄)
 ENG_CEILING_HEIGHT_PT = 214.0  # 탄력적 물리 상한 (8줄 4단락까지 허용, 9줄 이상은 원천 차단)
+
+# 한 절(단락 하나)이 이 높이를 넘으면 그 절을 여러 슬라이드로 나눈다. 위 실측 거리 그대로:
+# - 한글: kor_body 위쪽 ~ eng_body 위쪽 282.2pt (넘으면 영어 상자와 겹침)
+# - 영어: eng_body 위쪽 ~ 슬라이드 아래쪽 225.4pt (넘으면 슬라이드 밖으로 나감)
+KOR_MAX_HEIGHT_PT = 282.0
+ENG_MAX_HEIGHT_PT = 225.0
 
 
 def estimate_slide_capacity(font_size, is_english=False):
@@ -543,79 +713,137 @@ def partition_verses(k_texts, e_texts=None, kor_cap=None, eng_cap=None, kor_font
     return chunks
 
 
-def _split_single_verse_sentences(label, verse, emphases, capacity):
-    """단일 긴 절이 슬라이드 용량을 초과할 때 문장 단위로 분할하여 결과 리스트 반환."""
+# ─── 한 절이 너무 길 때 여러 슬라이드로 나누기 ─────────────────────────────────
+# 문장 끝 → 쉼표 등 구 단위 → 낱말 순으로, 슬라이드에 들어가는 가장 큰 단위에서 나눈다.
+_SPLIT_LEVELS = (
+    re.compile(r'(?<=[.!?。])\s+'),
+    re.compile(r'(?<=[.!?。,;:])\s+'),
+    re.compile(r'\s+'),
+)
+_MAX_VERSE_PARTS = 12
+
+
+def _default_font_size(font_size, is_english):
+    return float(font_size) if (font_size and font_size > 0) else (18.0 if is_english else 26.0)
+
+
+def _max_lines_per_slide(font_size, is_english):
+    """한 절이 텍스트박스를 넘치지 않고 들어가는 최대 줄 수 (실측 가용 높이 기준)."""
+    limit = ENG_MAX_HEIGHT_PT if is_english else KOR_MAX_HEIGHT_PT
+    lines = 1
+    while lines < 100 and estimate_chunk_height_pt([lines + 1], font_size) <= limit:
+        lines += 1
+    return lines
+
+
+def _split_verse_number(verse):
     tokens = verse.split(' ', 1)
     if len(tokens) == 2 and tokens[0].isdigit():
-        verse_num, body = tokens[0], tokens[1]
-    else:
-        verse_num, body = '', verse
+        return tokens[0], tokens[1]
+    return '', verse
 
-    sentences = re.split(r'(?<=[.!?。])\s+', body)
-    if len(sentences) >= 2:
-        chunks = []
-        current_chunk = []
-        char_count = 0
-        for sent in sentences:
-            sent_len = len(sent)
-            if current_chunk and char_count + sent_len > capacity:
-                chunks.append(' '.join(current_chunk))
-                current_chunk = [sent]
-                char_count = sent_len
-            else:
-                current_chunk.append(sent)
-                char_count += sent_len
-        if current_chunk:
-            chunks.append(' '.join(current_chunk))
 
-        if len(chunks) > 1:
-            res = []
-            for chunk_text in chunks:
-                full = f"{verse_num} {chunk_text}" if verse_num else chunk_text
-                res.append((label, full, emphases))
-            return res
-    return [(label, verse, emphases)]
+def _text_width(text, font_size):
+    return sum(_char_em_width(c) for c in text) * font_size
+
+
+def _balanced_groups(units, n, font_size):
+    """units를 순서대로 n개 묶음으로 나눌 때 가장 긴 묶음의 폭이 최소가 되도록 나눈다."""
+    m = len(units)
+    widths = [_text_width(u, font_size) for u in units]
+    prefix = [0.0]
+    for w in widths:
+        prefix.append(prefix[-1] + w)
+    INF = float('inf')
+    # best[k][j]: 앞 j개 단위를 k개 묶음으로 나눌 때 가장 긴 묶음 폭의 최솟값
+    best = [[INF] * (m + 1) for _ in range(n + 1)]
+    cut = [[0] * (m + 1) for _ in range(n + 1)]
+    best[0][0] = 0.0
+    for k in range(1, n + 1):
+        for j in range(k, m + 1):
+            for i in range(k - 1, j):
+                cost = max(best[k - 1][i], prefix[j] - prefix[i])
+                if cost < best[k][j]:
+                    best[k][j] = cost
+                    cut[k][j] = i
+    bounds = []
+    j = m
+    for k in range(n, 0, -1):
+        i = cut[k][j]
+        bounds.append((i, j))
+        j = i
+    return [' '.join(units[i:j]) for i, j in reversed(bounds)]
+
+
+def split_long_verse(verse, n_parts, font_size, is_english=False):
+    """
+    한 절을 정확히 n_parts개의 조각으로 나눈다. 각 조각 앞에는 절 번호를 붙인다(위첨자 표시용).
+    나눌 단위가 모자라면 빈 문자열로 채운다.
+    """
+    if n_parts <= 1 or not verse or not verse.strip():
+        return [verse] + [''] * max(0, n_parts - 1)
+    fs = _default_font_size(font_size, is_english)
+    max_lines = _max_lines_per_slide(fs, is_english)
+    num, body = _split_verse_number(verse.strip())
+
+    def with_num(part):
+        return f"{num} {part}" if num else part
+
+    parts = None
+    for pattern in _SPLIT_LEVELS:
+        units = [u for u in pattern.split(body) if u]
+        if len(units) < n_parts:
+            continue
+        parts = [with_num(p) for p in _balanced_groups(units, n_parts, fs)]
+        if all(estimate_verse_lines(p, fs, is_english) <= max_lines for p in parts):
+            return parts
+    if parts is None:
+        # 낱말 수가 n_parts보다 적은 경우: 낱말 하나씩 놓고 나머지는 빈 조각
+        units = body.split()
+        parts = [with_num(u) for u in units] + [''] * (n_parts - len(units))
+    return parts
+
+
+def verse_parts_needed(verse, font_size, is_english=False):
+    """한 절을 슬라이드 몇 장에 나눠야 텍스트박스를 넘치지 않는지 계산한다."""
+    if not verse or not verse.strip():
+        return 1
+    fs = _default_font_size(font_size, is_english)
+    max_lines = _max_lines_per_slide(fs, is_english)
+    lines = estimate_verse_lines(verse, fs, is_english)
+    if lines <= max_lines:
+        return 1
+    n = max(2, math.ceil(lines / max_lines))
+    while n < _MAX_VERSE_PARTS:
+        parts = split_long_verse(verse, n, fs, is_english)
+        if all(estimate_verse_lines(p, fs, is_english) <= max_lines for p in parts):
+            return n
+        n += 1
+    return _MAX_VERSE_PARTS
 
 
 def _chunk_and_append(result, label, merged_verses, emphases, font_size=None, is_english=False):
     """실제 줄바꿈 및 텍스트박스 수직 높이 기반으로 슬라이드를 분할하여 result에 추가."""
-    default_fs = 18 if is_english else 26
-    eff_fs = font_size if (font_size and font_size > 0) else default_fs
-    capacity = estimate_slide_capacity(eff_fs, is_english=is_english)
-
     if not merged_verses:
         return
+    fs = _default_font_size(font_size, is_english)
 
-    # 절이 2개 이상일 때 높이 기반 절 분할 시도
-    if len(merged_verses) >= 2:
-        if is_english:
-            chunk_indices = partition_verses(None, merged_verses, eng_font_size=eff_fs)
-        else:
-            chunk_indices = partition_verses(merged_verses, None, kor_font_size=eff_fs)
-        if len(chunk_indices) > 1:
-            m_single_chap = re.match(r'^([^\n:]+\s+\d+):(\d+)-(\d+)', label)
-            for chunk_idx in chunk_indices:
-                chunk = [merged_verses[i] for i in chunk_idx]
-                if m_single_chap:
-                    v_start = chunk[0].split()[0]
-                    v_end   = chunk[-1].split()[0]
-                    chunk_label = f"{m_single_chap.group(1)}:{v_start}\n" if v_start == v_end else f"{m_single_chap.group(1)}:{v_start}-{v_end}\n"
-                else:
-                    chunk_label = label
-
-                # 청크 내에 단일 절인데 capacity를 초과하는 경우 문장 단위 분할 적용
-                if len(chunk) == 1 and len(chunk[0]) > capacity:
-                    result.extend(_split_single_verse_sentences(chunk_label, chunk[0], emphases, capacity))
-                else:
-                    result.append((chunk_label, '\n'.join(chunk), emphases))
-            return
-
-    # 단일 절이거나 1개 슬라이드에 다 들어가는 경우
-    joined = '\n'.join(merged_verses)
-    if len(merged_verses) == 1 and len(joined) > capacity:
-        result.extend(_split_single_verse_sentences(label, joined, emphases, capacity))
+    if is_english:
+        chunk_indices = partition_verses(None, merged_verses, eng_font_size=fs)
     else:
-        result.append((label, joined, emphases))
+        chunk_indices = partition_verses(merged_verses, None, kor_font_size=fs)
+    multi = len(chunk_indices) > 1
+
+    for idx in chunk_indices:
+        chunk = [merged_verses[i] for i in idx]
+        chunk_label = (_rebuild_chunk_label(label, chunk) or label) if multi else label
+        if len(chunk) == 1:
+            n = verse_parts_needed(chunk[0], fs, is_english)
+            if n > 1:
+                for part in split_long_verse(chunk[0], n, fs, is_english):
+                    result.append((chunk_label, part, emphases))
+                continue
+        result.append((chunk_label, _join_verses(chunk), emphases))
 
 
 def _extract_passages_grouped_impl(data, grouped_refs, book_map, *, allow_quote=False, font_size=None, is_english=False):
@@ -692,27 +920,27 @@ def extract_passages_synchronized(kor_data, eng_data, grouped_refs, kor_font_siz
                         e_chunk = [e_texts[i] for i in chunk_indices if i < len(e_texts)]
 
                         if len(chunks) > 1:
-                            m_k = re.match(r'^([^\n:]+\s+\d+):(\d+)-(\d+)', k_label)
-                            if m_k and k_chunk:
-                                vs_k = k_chunk[0].split()[0]
-                                ve_k = k_chunk[-1].split()[0]
-                                actual_k_label = f"{m_k.group(1)}:{vs_k}\n" if vs_k == ve_k else f"{m_k.group(1)}:{vs_k}-{ve_k}\n"
-                            else:
-                                actual_k_label = k_label
-
-                            m_e = re.match(r'^([^\n:]+\s+\d+):(\d+)-(\d+)', e_label)
-                            if m_e and e_chunk:
-                                vs_e = e_chunk[0].split()[0]
-                                ve_e = e_chunk[-1].split()[0]
-                                actual_e_label = f"{m_e.group(1)}:{vs_e}\n" if vs_e == ve_e else f"{m_e.group(1)}:{vs_e}-{ve_e}\n"
-                            else:
-                                actual_e_label = e_label
+                            actual_k_label = _rebuild_chunk_label(k_label, k_chunk) or k_label
+                            actual_e_label = _rebuild_chunk_label(e_label, e_chunk) or e_label
                         else:
                             actual_k_label = k_label
                             actual_e_label = e_label
 
-                        kor_result.append((actual_k_label, '\n'.join(k_chunk), emphases))
-                        eng_result.append((actual_e_label, '\n'.join(e_chunk), emphases))
+                        # 한 절만 있는데 어느 언어든 텍스트박스를 넘치면, 두 언어를 같은 장 수로 나눈다
+                        if len(chunk_indices) == 1:
+                            kt = k_chunk[0] if k_chunk else ''
+                            et = e_chunk[0] if e_chunk else ''
+                            n = max(verse_parts_needed(kt, k_fs, False), verse_parts_needed(et, e_fs, True))
+                            if n > 1:
+                                k_parts = split_long_verse(kt, n, k_fs, False)
+                                e_parts = split_long_verse(et, n, e_fs, True)
+                                for kp, ep in zip(k_parts, e_parts):
+                                    kor_result.append((actual_k_label, kp, emphases))
+                                    eng_result.append((actual_e_label, ep, emphases))
+                                continue
+
+                        kor_result.append((actual_k_label, _join_verses(k_chunk), emphases))
+                        eng_result.append((actual_e_label, _join_verses(e_chunk), emphases))
 
     return kor_result, eng_result
 
@@ -778,6 +1006,15 @@ def extract_with_canonical_labels(kor_data, eng_data, grouped_refs, kor_font_siz
                 kor_font_size=kor_font_size or 26,
                 eng_font_size=eng_font_size or 18
             )
+
+            if not grp_kor and not grp_eng:
+                # 조용히 빠뜨리지 않고 이유를 알려 준다 (미리보기에서 해당 항목이 오류로 표시됨)
+                ref = single_group[0] if single_group else ''
+                if kor_data:
+                    raise ValueError(describe_missing_ref(kor_data, ref, BOOK_ABBR_MAP_KOR))
+                if eng_data:
+                    raise ValueError(describe_missing_ref(eng_data, ref, BOOK_ABBR_MAP_ENG))
+                continue
 
             n = len(grp_kor) if grp_kor else len(grp_eng)
 

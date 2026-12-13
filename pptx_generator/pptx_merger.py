@@ -10,14 +10,13 @@
 """
 
 import os
-import io
 import re
-import copy
 from pptx import Presentation
+
+from .slide_utils import copy_slide, delete_slide
 
 # 태그 매칭 정규식: {{태그명}}
 TAG_PATTERN = re.compile(r'\{\{\s*([^{}]+?)\s*\}\}')
-EMBED_ATTR = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed'
 
 
 def get_slide_tags(slide):
@@ -69,79 +68,30 @@ def is_scripture_tag(tag_name):
     return any(k in normalized for k in ['말씀참고구절', '말씀', '성경', '성경구절', '본문', '설교', 'scripture', 'bible'])
 
 
-def _insert_slide_into_prs(target_prs, src_slide, insert_index):
-    """
-    src_slide의 도형, 텍스트, 이미지, 배경을 target_prs에 완벽히 복제하여 삽입한다.
-    외부 Presentation 간 파트 충돌 없이 깨끗하게 복사한다.
-    """
-    blank_layout = target_prs.slide_layouts[6]
-    new_slide = target_prs.slides.add_slide(blank_layout)
-
-    # 1. 이미지 관계(Relationship) 복제 및 rId 매핑
-    rid_map = {}
-    for rel_id, rel in src_slide.part.rels.items():
-        if rel.is_external:
-            new_rid = new_slide.part.rels.get_or_add_ext_rel(rel.reltype, rel.target_ref)
-            rid_map[rel_id] = new_rid
-        elif "image" in rel.reltype.lower():
-            try:
-                img_blob = rel.target_part.blob
-                img_part = target_prs.part.get_or_add_image_part(io.BytesIO(img_blob))
-                new_rid = new_slide.part.relate_to(img_part, rel.reltype)
-                rid_map[rel_id] = new_rid
-            except Exception:
-                pass
-
-    # 2. Shape 트리 복제 (필요시 r:embed ID 치환)
-    for shape in src_slide.shapes:
-        shape_elem = copy.deepcopy(shape.element)
-        if rid_map:
-            for blip in shape_elem.xpath('.//a:blip'):
-                embed_rid = blip.get(EMBED_ATTR)
-                if embed_rid in rid_map:
-                    blip.set(EMBED_ATTR, rid_map[embed_rid])
-        new_slide.shapes._spTree.insert_element_before(shape_elem, 'p:extLst')
-
-    # 3. 배경 복제
-    src_bg = src_slide._element.xpath('./p:cSld/p:bg')
-    if src_bg:
-        bg_elem = copy.deepcopy(src_bg[0])
-        if rid_map:
-            for blip in bg_elem.xpath('.//a:blip'):
-                embed_rid = blip.get(EMBED_ATTR)
-                if embed_rid in rid_map:
-                    blip.set(EMBED_ATTR, rid_map[embed_rid])
-        target_bg = new_slide._element.xpath('./p:cSld/p:bg')
-        for tb in target_bg:
-            tb.getparent().remove(tb)
-        new_slide._element.cSld.insert(0, bg_elem)
-
-    # 4. 맨 뒤에 추가된 슬라이드를 원하는 insert_index 위치로 이동
-    xml_slides = target_prs.slides._sldIdLst
-    slides = list(xml_slides)
-    elem = slides[-1]
-    xml_slides.remove(elem)
-    if insert_index >= len(xml_slides):
-        xml_slides.append(elem)
-    else:
-        xml_slides.insert(insert_index, elem)
-
-    return new_slide
+def _insert_slide_into_prs(target_prs, src_slide, insert_index, warnings=None, source_name=''):
+    """src_slide의 도형·그림·배경을 target_prs의 insert_index 위치에 복제한다."""
+    return copy_slide(target_prs, src_slide, insert_index, warnings=warnings, source_name=source_name)
 
 
 def _delete_slide(prs, slide_index):
-    """프레젠테이션에서 특정 인덱스의 슬라이드를 삭제한다."""
-    xml_slides = prs.slides._sldIdLst
-    slides = list(xml_slides)
-    if 0 <= slide_index < len(slides):
-        xml_slides.remove(slides[slide_index])
+    """프레젠테이션에서 특정 인덱스의 슬라이드를 삭제한다 (패키지 안에 남지 않도록 관계까지 끊는다)."""
+    delete_slide(prs, slide_index)
+
+
+def _match_slot_file(external_slots, tag_clean):
+    for k, v in external_slots.items():
+        k_clean = k.replace('{', '').replace('}', '').strip()
+        if k_clean == tag_clean or k_clean.replace(' ', '') == tag_clean.replace(' ', ''):
+            return v
+    return None
 
 
 def merge_worship_ppt(
     template_path,
     scripture_prs=None,
     external_slots=None,
-    output_path="output.pptx"
+    output_path="output.pptx",
+    warnings=None,
 ):
     """
     템플릿 PPT를 직접 로드하여 역순 인플레이스 치환으로 예배 통합 PPT를 완성한다.
@@ -150,7 +100,12 @@ def merge_worship_ppt(
     - scripture_prs: 생성된 성경 구절 Presentation 객체 (또는 None)
     - external_slots: dict, 예: {'시작찬양': 'path/to/song1.pptx', '예배찬양': 'path/to/song2.pptx', ...}
     - output_path: 최종 저장될 .pptx 경로
+    - warnings: 리스트를 넘기면 일부만 처리된 내용(불러오지 못한 파일, 옮기지 못한 개체)을 여기에 적는다
+
+    반환: output_path
     """
+    if warnings is None:
+        warnings = []
     if not os.path.isfile(template_path):
         raise FileNotFoundError(f"템플릿 파일이 존재하지 않습니다: {template_path}")
 
@@ -170,7 +125,7 @@ def merge_worship_ppt(
             # 일반 고정 슬라이드는 100% 그대로 유지
             continue
 
-        # 치환할 슬라이드 목록 준비
+        # 치환할 슬라이드 목록 준비: (슬라이드, 출처 이름)
         replacement_slides = []
 
         for tag in tags:
@@ -178,25 +133,26 @@ def merge_worship_ppt(
 
             if is_scripture_tag(tag_clean):
                 if scripture_prs and scripture_prs.slides:
-                    replacement_slides.extend(list(scripture_prs.slides))
-            else:
-                matching_file = None
-                for k, v in external_slots.items():
-                    k_clean = k.replace('{', '').replace('}', '').strip()
-                    if k_clean == tag_clean or k_clean.replace(' ', '') == tag_clean.replace(' ', ''):
-                        matching_file = v
-                        break
+                    replacement_slides.extend((s, '') for s in scripture_prs.slides)
+                continue
 
-                if matching_file and os.path.isfile(matching_file):
-                    try:
-                        ext_prs = Presentation(matching_file)
-                        replacement_slides.extend(list(ext_prs.slides))
-                    except Exception as e:
-                        print(f"Warning: 외부 파일 로드 실패 ({matching_file}): {e}")
+            matching_file = _match_slot_file(external_slots, tag_clean)
+            if not matching_file:
+                continue
+            name = os.path.basename(matching_file)
+            if not os.path.isfile(matching_file):
+                warnings.append(f"'{tag_clean}' 파일을 찾을 수 없어 건너뛰었습니다: {name}")
+                continue
+            try:
+                ext_prs = Presentation(matching_file)
+            except Exception as e:
+                warnings.append(f"'{tag_clean}' 파일을 열 수 없어 건너뛰었습니다: {name} ({e})")
+                continue
+            replacement_slides.extend((s, name) for s in ext_prs.slides)
 
         # replacement_slides를 slide_idx 위치에 순서대로 삽입
-        for offset, src_s in enumerate(replacement_slides):
-            _insert_slide_into_prs(prs, src_s, slide_idx + offset)
+        for offset, (src_s, source_name) in enumerate(replacement_slides):
+            _insert_slide_into_prs(prs, src_s, slide_idx + offset, warnings=warnings, source_name=source_name)
 
         # 원래의 {{태그}} 플레이스홀더 슬라이드 삭제
         original_slide_index = slide_idx + len(replacement_slides)

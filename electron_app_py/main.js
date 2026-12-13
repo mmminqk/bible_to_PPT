@@ -21,6 +21,7 @@ const python = createPythonRunner({
   isPackaged:    IS_PACKAGED,
   appDir:        __dirname,
   resourcesPath: process.resourcesPath,
+  rootPath:      ROOT,
 });
 
 /** 모든 요청에 프로젝트 루트 경로를 붙여 Python 브릿지를 호출한다. */
@@ -34,6 +35,26 @@ function buildTimestampFilename(prefix = '성경구절') {
   const pad = (n, len = 2) => String(n).padStart(len, '0');
   const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
   return `${prefix}_${stamp}.pptx`;
+}
+
+/** 다른 프로그램(PowerPoint 등)이 파일을 열어 잠가 두었는지 확인한다. */
+function isFileLocked(filePath) {
+  try {
+    fs.closeSync(fs.openSync(filePath, 'r+'));
+    return false;
+  } catch (err) {
+    return ['EBUSY', 'EPERM', 'EACCES'].includes(err.code);
+  }
+}
+
+/**
+ * [PPT로 변환] 결과 경로. 이전 결과(output.pptx)를 PowerPoint에서 열어 둔 채 다시 변환하면
+ * 덮어쓸 수 없으므로, 그때는 시각을 붙인 새 이름으로 저장한다.
+ */
+function resolveQuickOutputPath() {
+  if (!fs.existsSync(OUTPUT_PATH) || !isFileLocked(OUTPUT_PATH)) return OUTPUT_PATH;
+  const dir = path.dirname(OUTPUT_PATH);
+  return path.join(dir, buildTimestampFilename('output'));
 }
 
 function createWindow() {
@@ -55,6 +76,7 @@ function createWindow() {
 
 app.whenReady().then(() => {
   createWindow();
+  python.warmUp();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
@@ -63,6 +85,8 @@ app.whenReady().then(() => {
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
+
+app.on('will-quit', () => python.dispose());
 
 // ─── IPC: 파일 선택 다이얼로그 ────────────────────────────────────────────────
 ipcMain.handle('select-pptx-file', async (_event, title = 'PPT 파일 선택') => {
@@ -94,8 +118,9 @@ ipcMain.handle('generate-ppt', async (_event, payload) => {
   const outDir = path.dirname(OUTPUT_PATH);
   if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
 
-  const result = await runBridge({ ...payload, outputPath: OUTPUT_PATH });
-  if (result.success) shell.openPath(OUTPUT_PATH);
+  const outputPath = resolveQuickOutputPath();
+  const result = await runBridge({ ...payload, outputPath });
+  if (result.success) shell.openPath(outputPath);
   return result;
 });
 

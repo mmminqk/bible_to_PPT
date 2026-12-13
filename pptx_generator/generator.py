@@ -6,31 +6,20 @@ PowerPoint 슬라이드 서식 적용, 도형 자동 매핑, 텍스트 렌더링
 """
 
 import os
-import sys
-import copy
 import re
 from pptx import Presentation
 from pptx.util import Pt
 from pptx.dml.color import RGBColor
 
-try:
-    from .constants import (
-        SUPERSCRIPT_MAP,
-        DEFAULT_BOLD_FONT,
-        EMPHASIS_BOLD,
-        EMPHASIS_UNDERLINE,
-        get_full_style,
-    )
-    from .loader import resource_path
-except (ImportError, ValueError):
-    from constants import (
-        SUPERSCRIPT_MAP,
-        DEFAULT_BOLD_FONT,
-        EMPHASIS_BOLD,
-        EMPHASIS_UNDERLINE,
-        get_full_style,
-    )
-    from loader import resource_path
+from .constants import (
+    SUPERSCRIPT_MAP,
+    DEFAULT_BOLD_FONT,
+    EMPHASIS_BOLD,
+    EMPHASIS_UNDERLINE,
+    get_full_style,
+)
+from .loader import resource_path
+from .slide_utils import add_empty_slide, copy_slide, move_slide as _move_slide
 
 
 # ─── 유틸리티 ────────────────────────────────────────────────────────────────
@@ -59,26 +48,13 @@ def _verse_body_text(line):
 
 
 def duplicate_slide_with_blank_layout(prs, slide):
-    """기존 슬라이드의 shape들을 빈 레이아웃(slide_layouts[6]) 슬라이드에 복제하여 추가."""
-    blank_layout = prs.slide_layouts[6]
-    new_slide = prs.slides.add_slide(blank_layout)
-    for shape in slide.shapes:
-        new_slide.shapes._spTree.insert_element_before(
-            copy.deepcopy(shape.element), 'p:extLst'
-        )
-    return new_slide
+    """기존 슬라이드의 도형·그림·배경을 빈 레이아웃 슬라이드에 복제하여 맨 뒤에 추가."""
+    return copy_slide(prs, slide)
 
 
 def move_slide(prs, old_index, new_index):
     """Presentation 객체 내부에서 슬라이드를 old_index에서 new_index로 이동."""
-    xml_slides = prs.slides._sldIdLst
-    slides = list(xml_slides)
-    elem = slides[old_index]
-    xml_slides.remove(elem)
-    if new_index >= len(xml_slides):
-        xml_slides.append(elem)
-    else:
-        xml_slides.insert(new_index, elem)
+    _move_slide(prs, old_index, new_index)
 
 
 def insert_black_slides(prs, group_sizes):
@@ -93,8 +69,7 @@ def insert_black_slides(prs, group_sizes):
         insert_positions.append(cumulative)
 
     for pos in reversed(insert_positions):
-        blank_layout = prs.slide_layouts[6]
-        new_slide = prs.slides.add_slide(blank_layout)
+        new_slide = add_empty_slide(prs)
         bg = new_slide.background.fill
         bg.solid()
         bg.fore_color.rgb = RGBColor(0, 0, 0)

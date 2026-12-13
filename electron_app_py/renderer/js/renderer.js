@@ -399,9 +399,12 @@
     '빌':'빌립보서','골':'골로새서','살전':'데살로니가전서','살후':'데살로니가후서','딤전':'디모데전서','딤후':'디모데후서','딛':'디도서','몬':'빌레몬서',
     '히':'히브리서','약':'야고보서','벧전':'베드로전서','벧후':'베드로후서','요일':'요한일서','요이':'요한이서','요삼':'요한삼서','유':'유다서','계':'요한계시록',
   };
+  // 전체 이름(창세기)도 약어(창)처럼 받는다 — parser.BOOK_FULLNAME_TO_ABBR와 같은 규칙
+  const BOOK_FULL = Object.fromEntries(Object.entries(BOOK_KOR).map(([abbr, full]) => [full, abbr]));
+  const abbrOf = (tok) => (BOOK_KOR[tok] ? tok : BOOK_FULL[tok]);
   const ITEM_RE  = /^\d+\./;
-  const QUOTE_RE = /^<\s*(?:인용|인용구)\s*>/;
-  const RESP_RE  = /^<\s*교독문(?:\s+(.*?))?\s*>/;
+  const QUOTE_RE = /^(?:<\s*(?:인용|인용구)\s*>|\[\s*(?:인용|인용구)\s*\])/;
+  const RESP_RE  = /^(?:<\s*교독문(?:\s+(.*?))?\s*>|\[\s*교독문(?:\s+(.*?))?\s*\])/;
   const EMPH_RE  = /'([^']+)'\s*(굵게|밑줄)/g;
   const ROLE_LEAD = /^(?:\[(?:인도|인도자)\]|\((?:인도|인도자)\)|<(?:인도|인도자)>|(?:인도|인도자)\s*:)/;
   const ROLE_CONG = /^(?:\[(?:회중|성도|교인)\]|\((?:회중|성도|교인)\)|<(?:회중|성도|교인)>|(?:회중|성도|교인)\s*:)/;
@@ -425,7 +428,7 @@
       const t = ln.trim();
       if (!started && !t) return;
       started = true;
-      if (ITEM_RE.test(t) || (!cur && (RESP_RE.test(t) || QUOTE_RE.test(t)))) {
+      if (ITEM_RE.test(t) || RESP_RE.test(t) || QUOTE_RE.test(t)) {
         cur = { lines: [i], head: i };
         groups.push(cur);
       } else if (cur) {
@@ -453,18 +456,18 @@
            || p.match(/^([가-힣]+)\s*(\d+)$/);
       let rest;
       if (r) {
-        if (!BOOK_KOR[r[1]]) {
+        if (!abbrOf(r[1])) {
           const sg = suggestBooks(r[1]);
           return { error: `‘${r[1]}’은(는) 알 수 없는 성경 약어입니다`, hint: sg.length ? '이 약어를 뜻하셨나요?' : '창, 출, 마, 요, 롬, 고전 … 형식의 약어를 사용하세요', bad: r[1], fixes: sg, emph };
         }
-        book = r[1];
+        book = abbrOf(r[1]);
         rest = p.slice(r[1].length).trim();
       } else if (/^(\d+:\d+-\d+:\d+|\d+:\d[\d,\-\s]*|\d+)$/.test(p)) {
         if (!book) return { error: '성경 약어가 없습니다', hint: `‘${p}’ 앞에 책 약어를 붙여 주세요 (예: 요 ${p})`, emph };
         rest = p;
       } else {
         const lead = p.match(/^([가-힣]+)/);
-        if (lead && !BOOK_KOR[lead[1]]) {
+        if (lead && !abbrOf(lead[1])) {
           const sg = suggestBooks(lead[1]);
           return { error: `‘${lead[1]}’은(는) 알 수 없는 성경 약어입니다`, hint: sg.length ? '이 약어를 뜻하셨나요?' : '예: 요 3:16, 창 1:1-3, 시 23', bad: lead[1], fixes: sg, emph };
         }
@@ -493,7 +496,7 @@
       if (RESP_RE.test(body)) {
         g.kind = 'responsive';
         const m = body.match(RESP_RE);
-        const title = ((m[1] || '').trim() || body.replace(RESP_RE, '').trim()).replace(/^교독문\s*/, '');
+        const title = ((m[1] || m[2] || '').trim() || body.replace(RESP_RE, '').trim()).replace(/^교독문\s*/, '');
         g.label = `교독문${title ? ' ' + title : ''}`;
         // 교독문 슬라이드 페어링 (parse_responsive_item 규칙)
         let slide = -1, inGroup = false, hasCong = false;
@@ -533,7 +536,7 @@
           Object.assign(head, { status: 'ok', tag: '구절', label: v.label, slide: 0, detail: em ? `강조: ${em}` : '' });
         }
         cont.forEach(i => Object.assign(lineInfo[i], { status: 'warn', tag: '확인', label: '번호가 없는 줄',
-          detail: '구절 항목은 한 줄에 하나씩, “번호.”로 시작해 주세요 (예: 7. 요 3:16)', slide: 0 }));
+          detail: '위 항목에 이어서 들어갑니다. 따로 나누려면 “번호.”로 시작해 주세요 (예: 7. 요 3:16)', slide: 0 }));
       }
       if (!numbered && g.kind === 'verse' && !g.error) {
         Object.assign(head, { status: 'warn', tag: '확인', label: '번호가 없는 줄', detail: '항목은 “번호.”로 시작해야 합니다 (예: 1. 요 3:16)' });
@@ -1117,10 +1120,17 @@
         explicitStatus = false; showSummary();
       } else if (result.success) {
         const modeDesc = payload.isIntegrated ? '예배 통합 슬라이드' : '성경 구절 PPT';
-        showStatus(`✓ ${modeDesc} 생성 완료! PowerPoint가 열립니다.`, false, true);
+        const warnings = Array.isArray(result.warnings) ? result.warnings : [];
+        if (warnings.length) {
+          const more = warnings.length > 1 ? ` 외 ${warnings.length - 1}건` : '';
+          showStatus(`✓ ${modeDesc} 생성 완료 — 확인 필요: ${warnings[0]}${more}`, false, true);
+          statusEl.title = warnings.join('\n');
+        } else {
+          showStatus(`✓ ${modeDesc} 생성 완료! PowerPoint가 열립니다.`, false, true);
+        }
       } else {
         let err = result.error || '알 수 없는 오류';
-        if (err.includes('PermissionError') || err.includes('EBUSY')) {
+        if (result.code !== 'file_locked' && /PermissionError|EBUSY|Permission denied|Errno 13/.test(err)) {
           err = 'PowerPoint 파일이 이미 열려 있습니다. 파일을 닫고 다시 시도해 주세요.';
         }
         showStatus(`✕ 오류: ${err}`, true);
@@ -1144,6 +1154,7 @@
 
   function showStatus(msg, isError = false, isSuccess = false) {
     explicitStatus = !!msg;
+    statusEl.title = '';
     statusEl.textContent = msg;
     statusEl.className = isError ? 'error' : (isSuccess ? 'success' : '');
   }

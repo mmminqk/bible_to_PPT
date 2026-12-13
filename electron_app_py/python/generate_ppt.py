@@ -2,97 +2,123 @@
 """
 Electron → Python IPC 브릿지 스크립트
 
-Electron 메인 프로세스로부터 표준 입력(stdin)으로 JSON 페이로드를 전달받아,
-pptx_generator 패키지의 도메인 로직을 호출하여 PPTX를 생성하고
-결과를 표준 출력(stdout)으로 반환합니다.
+두 가지 방식으로 실행된다.
 
-stdin:  JSON { rawText, style, boldFont, outputPath, rootPath, isIntegrated?, worshipType?, slots?, languages?, ... }
-stdout: JSON { success: bool, error?: str, detail?: str }
+1) 한 번 실행 (기본)
+   stdin:  JSON 요청 하나
+   stdout: JSON 결과 하나
+
+2) 상주 실행 (--server [--root 경로])
+   앱이 켜져 있는 동안 프로세스 하나를 계속 띄워 두고 요청을 한 줄씩 주고받는다.
+   성경 데이터와 python-pptx를 한 번만 불러오므로 미리보기·변환이 빠르다.
+   시작:   {"ready": true}
+   요청:   {"id": 1, "payload": {...}}       (한 줄)
+   응답:   {"id": 1, "result": {...}}        (한 줄)
+
+요청(payload):
+   { action?: 'preview' | 'scanTemplate', rawText, style, boldFont, outputPath, rootPath,
+     isIntegrated?, worshipType?, slots?, languages?, customTemplatePath?, templatePath? }
+결과:
+   { success: bool, error?: str, code?: str, detail?: str, warnings?: [str], items?: [...], slots?: [...] }
+
+stdout에는 결과 JSON만 나가야 한다. 처리 중 다른 코드가 print()한 내용은 stderr로 돌린다.
 """
 
-import sys
-import os
+import contextlib
 import json
+import os
+import sys
+import threading
 import traceback
 
-# ─── 경로 및 인코딩 설정 ───────────────────────────────────────────────────────
 HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))  # 개발 환경: electron_app_py/python/ -> ../../
 
-
-def _resolve_root(root_from_electron):
-    """프로젝트 루트 경로를 결정한다."""
-    if root_from_electron and os.path.isdir(root_from_electron):
-        return root_from_electron
-    # 개발 환경 기본 경로: electron_app_py/python/ -> ../../
-    return os.path.abspath(os.path.join(HERE, '..', '..'))
-
-
-# Windows stdout/stderr UTF-8 설정
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
-# stdin 바이너리 수신 및 UTF-8 디코딩
-raw_input = sys.stdin.buffer.read().decode('utf-8').strip()
-
-try:
-    data = json.loads(raw_input)
-except json.JSONDecodeError as e:
-    print(json.dumps({'success': False, 'error': f'JSON 파싱 실패: {e}'}), flush=True)
-    sys.exit(1)
-
-ROOT = _resolve_root(data.get('rootPath', ''))
-PG_DIR = os.path.join(ROOT, 'pptx_generator')
-sys.path.insert(0, ROOT)
-sys.path.insert(0, PG_DIR)
-
-# ─── 도메인 모듈 임포트 ───────────────────────────────────────────────────────
-try:
-    import constants
-    import parser
-    import loader
-    import generator
-    import pptx_merger as pm
-except Exception as e:
-    print(json.dumps({
-        'success': False,
-        'error': f'모듈 로드 실패: {e}\n경로: {PG_DIR}',
-        'detail': traceback.format_exc(),
-    }), flush=True)
-    sys.exit(1)
+_RESULT_OUT = sys.stdout  # 결과 전용. 처리 중에는 sys.stdout을 stderr로 바꿔 둔다.
 
 
-# ─── 템플릿 슬롯 스캔 액션 ───────────────────────────────────────────────────
-if data.get('action') == 'scanTemplate':
-    template_path = data.get('templatePath', '').strip()
-    if not template_path or not os.path.isfile(template_path):
-        print(json.dumps({'success': False, 'error': f'템플릿 파일을 찾을 수 없습니다: {template_path}'}), flush=True)
-        sys.exit(1)
-    try:
-        raw_slots = pm.scan_template_slots(template_path)
-        found_tags = []
-        seen = set()
-        for s in raw_slots:
-            for t in s.get('tags', []):
-                t_clean = t.strip()
-                if t_clean not in seen:
-                    seen.add(t_clean)
-                    found_tags.append({
-                        'tag': f'{{{{{t_clean}}}}}',
-                        'name': t_clean,
-                        'type': 'scripture' if pm.is_scripture_tag(t_clean) else 'file',
-                    })
-        print(json.dumps({'success': True, 'slots': found_tags}), flush=True)
-        sys.exit(0)
-    except Exception as e:
-        print(json.dumps({'success': False, 'error': f'템플릿 스캔 실패: {e}', 'detail': traceback.format_exc()}), flush=True)
-        sys.exit(1)
+# ─── 경로 / 모듈 ──────────────────────────────────────────────────────────────
+def _use_root(root_from_electron):
+    """프로젝트 루트를 정하고 pptx_generator 패키지를 불러올 수 있게 한다."""
+    root = root_from_electron if root_from_electron and os.path.isdir(root_from_electron) else DEFAULT_ROOT
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    return root
 
 
-# ─── 성경 및 슬라이드 생성 파이프라인 ──────────────────────────────────────────
+def _core():
+    """python-pptx 없이 쓸 수 있는 모듈 (미리보기용)."""
+    from pptx_generator import constants, parser, loader
+    return constants, parser, loader
+
+
+def _paths(root):
+    return {
+        'kor_dir':  os.path.join(root, 'text_DB', '개역개정-text'),
+        'esv_file': os.path.join(root, 'text_DB', 'ESV-text', 'ESV_cleaned.txt'),
+        'template': os.path.join(root, 'pptx_template', 'template.pptx'),
+        'sunday':   os.path.join(root, 'pptx_template', 'sunday_template.pptx'),
+        'wednesday': os.path.join(root, 'pptx_template', 'wednesday_template.pptx'),
+    }
+
+
+# ─── 성경 데이터 (상주 실행 중에는 메모리에 보관) ───────────────────────────────
+_BIBLE_CACHE = {}
+_BIBLE_LOCK = threading.Lock()
+
+
+def _source_signature(path):
+    """원문 파일이 바뀌었는지 알아보기 위한 값 (폴더면 안의 .txt 파일들의 수정 시각)."""
+    if os.path.isdir(path):
+        return tuple(
+            (f, os.path.getmtime(os.path.join(path, f)))
+            for f in sorted(os.listdir(path)) if f.endswith('.txt')
+        )
+    return os.path.getmtime(path)
+
+
+def _cached_bible(kind, path, load):
+    signature = _source_signature(path)
+    with _BIBLE_LOCK:
+        hit = _BIBLE_CACHE.get((kind, path))
+        if hit and hit[0] == signature:
+            return hit[1]
+        data = load()
+        _BIBLE_CACHE[(kind, path)] = (signature, data)
+        return data
+
+
+def _load_bible_data(root, inc_kor, inc_eng, required=False):
+    constants, _, loader = _core()
+    p = _paths(root)
+    kor_data = eng_data = None
+    if inc_kor:
+        if os.path.isdir(p['kor_dir']):
+            kor_data = _cached_bible('kor', p['kor_dir'], lambda: loader.load_kor_bible(p['kor_dir'], constants.BIBLE_BOOKS))
+        elif required:
+            raise FileNotFoundError(f"한글 성경 폴더 없음: {p['kor_dir']}")
+    if inc_eng:
+        if os.path.isfile(p['esv_file']):
+            eng_data = _cached_bible('esv', p['esv_file'], lambda: loader.parse_scripture_file(p['esv_file']))
+        elif required:
+            raise FileNotFoundError(f"ESV 파일 없음: {p['esv_file']}")
+    return kor_data, eng_data
+
+
+def _languages(data):
+    languages = data.get('languages') or {'kor': True, 'eng': True}
+    return bool(languages.get('kor', True)), bool(languages.get('eng', True))
+
+
+# ─── 항목 → 슬라이드 데이터 ───────────────────────────────────────────────────
 def item_entries(kind, content, kor_data, eng_data, inc_kor, inc_eng, style):
     """항목 하나를 (main_entries, sub_entries)로 변환한다. 변환과 미리보기가 같은 경로를 쓴다."""
+    _, parser, loader = _core()
     main, sub = [], []
     if kind == 'responsive':
         resp_title, resp_slides = parser.parse_responsive_item(content)
@@ -110,13 +136,10 @@ def item_entries(kind, content, kor_data, eng_data, inc_kor, inc_eng, style):
         if not grouped_refs:
             return main, sub
 
-        kor_body_size = style.get('kor_body', {}).get('size', 28)
-        eng_body_size = style.get('eng_body', {}).get('size', 18)
-
         k, e = loader.extract_with_canonical_labels(
             kor_data, eng_data, grouped_refs,
-            kor_font_size=kor_body_size,
-            eng_font_size=eng_body_size
+            kor_font_size=style.get('kor_body', {}).get('size', 28),
+            eng_font_size=style.get('eng_body', {}).get('size', 18),
         )
 
         if inc_kor and inc_eng:
@@ -133,15 +156,11 @@ def item_entries(kind, content, kor_data, eng_data, inc_kor, inc_eng, style):
 
 def build_scripture_presentation(raw_text, kor_data, eng_data, inc_kor, inc_eng, style, bold_font, bible_tmpl, is_integrated):
     """사용자 입력 raw_text를 바탕으로 Presentation 객체를 생성한다."""
-    item_list = parser.split_items(raw_text)
-    if not item_list:
-        return None
+    _, parser, _ = _core()
+    from pptx_generator import generator
 
-    main_entries = []
-    sub_entries = []
-    group_sizes = []
-
-    for kind, content in item_list:
+    main_entries, sub_entries, group_sizes = [], [], []
+    for kind, content in parser.split_items(raw_text):
         m, s = item_entries(kind, content, kor_data, eng_data, inc_kor, inc_eng, style)
         main_entries.extend(m)
         sub_entries.extend(s)
@@ -166,101 +185,34 @@ def build_scripture_presentation(raw_text, kor_data, eng_data, inc_kor, inc_eng,
     return scripture_prs
 
 
-# ─── 메인 실행 루틴 ───────────────────────────────────────────────────────────
-def main():
-    raw_text      = data.get('rawText', '').strip()
-    style         = constants.get_full_style(data.get('style'))
-    bold_font     = data.get('boldFont', constants.DEFAULT_BOLD_FONT)
-    output_path   = data['outputPath']
-    languages     = data.get('languages', {'kor': True, 'eng': True})
-    inc_kor       = bool(languages.get('kor', True))
-    inc_eng       = bool(languages.get('eng', True))
-    is_integrated = bool(data.get('isIntegrated', False))
-    worship_type  = data.get('worshipType', 'sunday')
-
-    if not inc_kor and not inc_eng:
-        raise ValueError('최소 하나의 언어를 선택해야 합니다.')
-
-    kor_dir    = os.path.join(ROOT, 'text_DB', '개역개정-text')
-    esv_file   = os.path.join(ROOT, 'text_DB', 'ESV-text', 'ESV_cleaned.txt')
-    bible_tmpl = os.path.join(ROOT, 'pptx_template', 'template.pptx')
-
-    if inc_kor and not os.path.isdir(kor_dir):
-        raise FileNotFoundError(f'한글 성경 폴더 없음: {kor_dir}')
-    if inc_eng and not os.path.isfile(esv_file):
-        raise FileNotFoundError(f'ESV 파일 없음: {esv_file}')
-    if not os.path.isfile(bible_tmpl):
-        raise FileNotFoundError(f'성경 기본 템플릿 없음: {bible_tmpl}')
-
-    # 성경 텍스트 데이터 로드
-    kor_data = loader.load_kor_bible(kor_dir, constants.BIBLE_BOOKS) if inc_kor else None
-    eng_data = loader.parse_scripture_file(esv_file) if inc_eng else None
-
-    # 슬라이드 Presentation 생성
-    scripture_prs = None
-    if raw_text:
-        scripture_prs = build_scripture_presentation(
-            raw_text=raw_text,
-            kor_data=kor_data,
-            eng_data=eng_data,
-            inc_kor=inc_kor,
-            inc_eng=inc_eng,
-            style=style,
-            bold_font=bold_font,
-            bible_tmpl=bible_tmpl,
-            is_integrated=is_integrated,
-        )
-
-    # 모드 분기: 통합 예배 템플릿 생성 vs 단일 성경 구절 생성
-    if is_integrated:
-        if worship_type == 'wednesday':
-            worship_tmpl_path = os.path.join(ROOT, 'pptx_template', 'wednesday_template.pptx')
-        elif worship_type == 'custom':
-            worship_tmpl_path = data.get('customTemplatePath', '')
-        else:
-            worship_tmpl_path = os.path.join(ROOT, 'pptx_template', 'sunday_template.pptx')
-
-        if not os.path.isfile(worship_tmpl_path):
-            raise FileNotFoundError(f'예배 템플릿 파일 없음: {worship_tmpl_path}')
-
-        slots = data.get('slots', {})
-        pm.merge_worship_ppt(
-            template_path=worship_tmpl_path,
-            scripture_prs=scripture_prs,
-            external_slots=slots,
-            output_path=output_path,
-        )
-    else:
-        if not scripture_prs:
-            raise ValueError(
-                '슬라이드를 생성할 수 없습니다. '
-                '유효한 성경 구절 또는 <교독문> / <인용> 항목을 입력하세요.'
-            )
-        os.makedirs(os.path.dirname(output_path), exist_ok=True)
-        scripture_prs.save(output_path)
-
-    print(json.dumps({'success': True}), flush=True)
+# ─── 동작별 처리 ──────────────────────────────────────────────────────────────
+def scan_template(data, root):
+    from pptx_generator import pptx_merger as pm
+    template_path = (data.get('templatePath') or '').strip()
+    if not template_path or not os.path.isfile(template_path):
+        return {'success': False, 'error': f'템플릿 파일을 찾을 수 없습니다: {template_path}'}
+    found_tags, seen = [], set()
+    for slot in pm.scan_template_slots(template_path):
+        for t in slot.get('tags', []):
+            t_clean = t.strip()
+            if t_clean not in seen:
+                seen.add(t_clean)
+                found_tags.append({
+                    'tag': f'{{{{{t_clean}}}}}',
+                    'name': t_clean,
+                    'type': 'scripture' if pm.is_scripture_tag(t_clean) else 'file',
+                })
+    return {'success': True, 'slots': found_tags}
 
 
-# ─── 미리보기 액션: 항목별 실제 슬라이드 데이터 반환 (PPTX 저장 없음) ─────────────
-def _load_bible_data(inc_kor, inc_eng):
-    kor_dir  = os.path.join(ROOT, 'text_DB', '개역개정-text')
-    esv_file = os.path.join(ROOT, 'text_DB', 'ESV-text', 'ESV_cleaned.txt')
-    kor_data = loader.load_kor_bible(kor_dir, constants.BIBLE_BOOKS) if inc_kor and os.path.isdir(kor_dir) else None
-    eng_data = loader.parse_scripture_file(esv_file) if inc_eng and os.path.isfile(esv_file) else None
-    return kor_data, eng_data
-
-
-def preview():
-    raw_text  = data.get('rawText', '')
-    style     = constants.get_full_style(data.get('style'))
-    languages = data.get('languages', {'kor': True, 'eng': True})
-    inc_kor   = bool(languages.get('kor', True))
-    inc_eng   = bool(languages.get('eng', True))
-    kor_data, eng_data = _load_bible_data(inc_kor, inc_eng)
+def preview(data, root):
+    constants, parser, _ = _core()
+    style = constants.get_full_style(data.get('style'))
+    inc_kor, inc_eng = _languages(data)
+    kor_data, eng_data = _load_bible_data(root, inc_kor, inc_eng)
 
     items = []
-    for kind, content in parser.split_items(raw_text):
+    for kind, content in parser.split_items(data.get('rawText', '')):
         out = {'kind': kind, 'slides': [], 'error': None}
         try:
             m, s = item_entries(kind, content, kor_data, eng_data, inc_kor, inc_eng, style)
@@ -272,19 +224,155 @@ def preview():
         except Exception as e:
             out['error'] = str(e)
         items.append(out)
-    print(json.dumps({'success': True, 'items': items}, ensure_ascii=False), flush=True)
+    return {'success': True, 'items': items}
+
+
+def generate(data, root):
+    constants, _, _ = _core()
+    raw_text      = (data.get('rawText') or '').strip()
+    style         = constants.get_full_style(data.get('style'))
+    bold_font     = data.get('boldFont') or constants.DEFAULT_BOLD_FONT
+    output_path   = data['outputPath']
+    inc_kor, inc_eng = _languages(data)
+    is_integrated = bool(data.get('isIntegrated', False))
+    worship_type  = data.get('worshipType', 'sunday')
+    warnings = []
+
+    if not inc_kor and not inc_eng:
+        raise ValueError('최소 하나의 언어를 선택해야 합니다.')
+
+    p = _paths(root)
+    if not os.path.isfile(p['template']):
+        raise FileNotFoundError(f"성경 기본 템플릿 없음: {p['template']}")
+
+    kor_data, eng_data = _load_bible_data(root, inc_kor, inc_eng, required=True)
+
+    scripture_prs = None
+    if raw_text:
+        scripture_prs = build_scripture_presentation(
+            raw_text=raw_text,
+            kor_data=kor_data,
+            eng_data=eng_data,
+            inc_kor=inc_kor,
+            inc_eng=inc_eng,
+            style=style,
+            bold_font=bold_font,
+            bible_tmpl=p['template'],
+            is_integrated=is_integrated,
+        )
+
+    out_dir = os.path.dirname(output_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+
+    if is_integrated:
+        from pptx_generator import pptx_merger as pm
+        if worship_type == 'wednesday':
+            worship_tmpl_path = p['wednesday']
+        elif worship_type == 'custom':
+            worship_tmpl_path = data.get('customTemplatePath') or ''
+        else:
+            worship_tmpl_path = p['sunday']
+
+        if not os.path.isfile(worship_tmpl_path):
+            raise FileNotFoundError(f'예배 템플릿 파일 없음: {worship_tmpl_path}')
+
+        pm.merge_worship_ppt(
+            template_path=worship_tmpl_path,
+            scripture_prs=scripture_prs,
+            external_slots=data.get('slots') or {},
+            output_path=output_path,
+            warnings=warnings,
+        )
+    else:
+        if not scripture_prs:
+            raise ValueError(
+                '슬라이드를 생성할 수 없습니다. '
+                '유효한 성경 구절 또는 <교독문> / <인용> 항목을 입력하세요.'
+            )
+        scripture_prs.save(output_path)
+
+    return {'success': True, 'warnings': warnings}
+
+
+_ACTIONS = {
+    'scanTemplate': scan_template,
+    'preview': preview,
+}
+
+
+def handle(data):
+    """요청 하나를 처리해 결과 dict를 돌려준다. 예외는 결과로 바꾼다."""
+    try:
+        with contextlib.redirect_stdout(sys.stderr):
+            root = _use_root((data or {}).get('rootPath', ''))
+            action = _ACTIONS.get(data.get('action'), generate)
+            return action(data, root)
+    except PermissionError as e:
+        target = getattr(e, 'filename', '') or ''
+        name = os.path.basename(str(target)) if target else '파일'
+        return {
+            'success': False,
+            'code': 'file_locked',
+            'error': f"'{name}'에 저장할 수 없습니다. PowerPoint 등에서 열려 있다면 닫고 다시 시도해 주세요.",
+            'detail': traceback.format_exc(),
+        }
+    except Exception as e:
+        return {'success': False, 'error': str(e) or type(e).__name__, 'detail': traceback.format_exc()}
+
+
+def _emit(obj):
+    _RESULT_OUT.write(json.dumps(obj, ensure_ascii=False) + '\n')
+    _RESULT_OUT.flush()
+
+
+# ─── 실행 방식 ────────────────────────────────────────────────────────────────
+def _warm_up(root):
+    """상주 실행 시작 직후: 무거운 모듈과 성경 데이터를 미리 불러 둔다 (실패해도 무시)."""
+    try:
+        _load_bible_data(_use_root(root), True, True)
+        from pptx_generator import generator, pptx_merger  # noqa: F401
+    except Exception:
+        traceback.print_exc(file=sys.stderr)
+
+
+def serve(root):
+    stdin = sys.stdin.buffer
+    # 상주 실행 중에는 결과를 _RESULT_OUT으로만 보내고, 다른 출력은 모두 stderr로 간다.
+    # (요청마다 바꾸면 미리 불러오기 스레드와 겹칠 때 원래 stdout으로 되돌아갈 수 있다)
+    sys.stdout = sys.stderr
+    _emit({'ready': True})
+    threading.Thread(target=_warm_up, args=(root,), daemon=True).start()
+    for raw_line in stdin:
+        line = raw_line.decode('utf-8').strip()
+        if not line:
+            continue
+        try:
+            message = json.loads(line)
+        except json.JSONDecodeError as e:
+            _emit({'id': None, 'result': {'success': False, 'error': f'JSON 파싱 실패: {e}'}})
+            continue
+        _emit({'id': message.get('id'), 'result': handle(message.get('payload') or {})})
+
+
+def run_once():
+    raw_input = sys.stdin.buffer.read().decode('utf-8').strip()
+    try:
+        data = json.loads(raw_input)
+    except json.JSONDecodeError as e:
+        _emit({'success': False, 'error': f'JSON 파싱 실패: {e}'})
+        return 1
+    result = handle(data)
+    _emit(result)
+    return 0 if result.get('success') else 1
 
 
 if __name__ == '__main__':
-    try:
-        if data.get('action') == 'preview':
-            preview()
-            sys.exit(0)
-        main()
-    except Exception as e:
-        print(json.dumps({
-            'success': False,
-            'error': str(e),
-            'detail': traceback.format_exc(),
-        }), flush=True)
-        sys.exit(1)
+    if '--server' in sys.argv:
+        root_arg = ''
+        if '--root' in sys.argv:
+            i = sys.argv.index('--root')
+            root_arg = sys.argv[i + 1] if i + 1 < len(sys.argv) else ''
+        serve(root_arg)
+    else:
+        sys.exit(run_once())

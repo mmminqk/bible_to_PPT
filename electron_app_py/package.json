@@ -50,7 +50,10 @@
       {
         "from": "../pptx_generator",
         "to": "pptx_generator",
-        "filter": ["*.py"]
+        "filter": [
+          "__init__.py", "constants.py", "parser.py", "loader.py",
+          "generator.py", "pptx_merger.py", "slide_utils.py"
+        ]
       },
       { "from": "python", "to": "python", "filter": ["*.py"] },
       { "from": "python-runtime", "to": "python-runtime", "filter": ["**/*", "!.ready"] }
