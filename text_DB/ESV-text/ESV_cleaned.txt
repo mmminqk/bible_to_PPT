@@ -257,7 +257,7 @@ Gen 10:21 To Shem also, the father of all the children of Eber, the elder brothe
 Gen 10:22 The sons of Shem: Elam, Asshur, Arpachshad, Lud, and Aram. 
 Gen 10:23 The sons of Aram: Uz, Hul, Gether, and Mash. 
 Gen 10:24 Arpachshad fathered Shelah; and Shelah fathered Eber. 
-Gen 10:25 To Eber were born two sons: the name of the one was Peleg, for in his days the earth was divided,and his brother's name was Joktan. 
+Gen 10:25 To Eber were born two sons: the name of the one was Peleg, for in his days the earth was divided, and his brother's name was Joktan. 
 Gen 10:26 Joktan fathered Almodad, Sheleph, Hazarmaveth, Jerah, 
 Gen 10:27 Hadoram, Uzal, Diklah, 
 Gen 10:28 Obal, Abimael, Sheba, 
@@ -1669,7 +1669,7 @@ Exo 6:12 But Moses said to the LORD, "Behold, the people of Israel have not list
 Exo 6:13 But the LORD spoke to Moses and Aaron and gave them a charge about the people of Israel and about Pharaoh king of Egypt: to bring the people of Israel out of the land of Egypt. 
 Exo 6:14 These are the heads of their fathers' houses: the sons of Reuben, the firstborn of Israel: Hanoch, Pallu, Hezron, and Carmi; these are the clans of Reuben. 
 Exo 6:15 The sons of Simeon: Jemuel, Jamin, Ohad, Jachin, Zohar, and Shaul, the son of a Canaanite woman; these are the clans of Simeon. 
-Exo 6:16 These are the names of the sons of Levi according to their generations: Gershon, Kohath, and Merari,the years of the life of Levi being 137 years. 
+Exo 6:16 These are the names of the sons of Levi according to their generations: Gershon, Kohath, and Merari, the years of the life of Levi being 137 years. 
 Exo 6:17 The sons of Gershon: Libni and Shimei, by their clans. 
 Exo 6:18 The sons of Kohath: Amram, Izhar, Hebron, and Uzziel, the years of the life of Kohath being 133 years. 
 Exo 6:19 The sons of Merari: Mahli and Mushi. These are the clans of the Levites according to their generations. 
@@ -1995,7 +1995,7 @@ Exo 17:10 So Joshua did as Moses told him, and fought with Amalek, while Moses, 
 Exo 17:11 Whenever Moses held up his hand, Israel prevailed, and whenever he lowered his hand, Amalek prevailed. 
 Exo 17:12 But Moses' hands grew weary, so they took a stone and put it under him, and he sat on it, while Aaron and Hur held up his hands, one on one side, and the other on the other side. So his hands were steady until the going down of the sun. 
 Exo 17:13 And Joshua overwhelmed Amalek and his people with the sword. 
-Exo 17:14 Then the LORD said to Moses, "Write this as a memorial in a book and recite it in the ears of Joshua,that I will utterly blot out the memory of Amalek from under heaven." 
+Exo 17:14 Then the LORD said to Moses, "Write this as a memorial in a book and recite it in the ears of Joshua, that I will utterly blot out the memory of Amalek from under heaven." 
 Exo 17:15 And Moses built an altar and called the name of it, The LORD is my banner, 
 Exo 17:16 saying, "A hand upon the throne of the LORD! The LORD will have war with Amalek from generation to generation." 
 Exo 18:1 Jethro, the priest of Midian, Moses' father-in-law, heard of all that God had done for Moses and for Israel his people, how the LORD had brought Israel out of Egypt. 
@@ -3437,7 +3437,7 @@ Lev 23:33 And the LORD spoke to Moses, saying,
 Lev 23:34 "Speak to the people of Israel, saying, On the fifteenth day of this seventh month and for seven days is the Feast of Booths to the LORD. 
 Lev 23:35 On the first day shall be a holy convocation; you shall not do any ordinary work. 
 Lev 23:36 For seven days you shall present food offerings to the LORD. On the eighth day you shall hold a holy convocation and present a food offering to the LORD. It is a solemn assembly; you shall not do any ordinary work. 
-Lev 23:37 "These are the appointed feasts of the LORD, which you shall proclaim as times of holy convocation,for presenting to the LORD food offerings, burnt offerings and grain offerings, sacrifices and drink offerings, each on its proper day, 
+Lev 23:37 "These are the appointed feasts of the LORD, which you shall proclaim as times of holy convocation, for presenting to the LORD food offerings, burnt offerings and grain offerings, sacrifices and drink offerings, each on its proper day, 
 Lev 23:38 besides the LORD's Sabbaths and besides your gifts and besides all your vow offerings and besides all your freewill offerings, which you give to the LORD. 
 Lev 23:39 "On the fifteenth day of the seventh month, when you have gathered in the produce of the land, you shall celebrate the feast of the LORD seven days. On the first day shall be a solemn rest, and on the eighth day shall be a solemn rest. 
 Lev 23:40 And you shall take on the first day the fruit of splendid trees, branches of palm trees and boughs of leafy trees and willows of the brook, and you shall rejoice before the LORD your God seven days. 
@@ -3757,7 +3757,7 @@ Num 4:12 And they shall take all the vessels of the service that are used in the
 Num 4:13 And they shall take away the ashes from the altar and spread a purple cloth over it. 
 Num 4:14 And they shall put on it all the utensils of the altar, which are used for the service there, the fire pans, the forks, the shovels, and the basins, all the utensils of the altar; and they shall spread on it a covering of goatskin, and shall put in its poles. 
 Num 4:15 And when Aaron and his sons have finished covering the sanctuary and all the furnishings of the sanctuary, as the camp sets out, after that the sons of Kohath shall come to carry these, but they must not touch the holy things, lest they die. These are the things of the tent of meeting that the sons of Kohath are to carry. 
-Num 4:16 "And Eleazar the son of Aaron the priest shall have charge of the oil for the light, the fragrant incense,the regular grain offering, and the anointing oil, with the oversight of the whole tabernacle and all that is in it, of the sanctuary and its vessels." 
+Num 4:16 "And Eleazar the son of Aaron the priest shall have charge of the oil for the light, the fragrant incense, the regular grain offering, and the anointing oil, with the oversight of the whole tabernacle and all that is in it, of the sanctuary and its vessels." 
 Num 4:17 The LORD spoke to Moses and Aaron, saying, 
 Num 4:18 "Let not the tribe of the clans of the Kohathites be destroyed from among the Levites, 
 Num 4:19 but deal thus with them, that they may live and not die when they come near to the most holy things: Aaron and his sons shall go in and appoint them each to his task and to his burden, 
@@ -4208,7 +4208,7 @@ Num 16:12 And Moses sent to call Dathan and Abiram the sons of Eliab, and they s
 Num 16:13 Is it a small thing that you have brought us up out of a land flowing with milk and honey, to kill us in the wilderness, that you must also make yourself a prince over us? 
 Num 16:14 Moreover, you have not brought us into a land flowing with milk and honey, nor given us inheritance of fields and vineyards. Will you put out the eyes of these men? We will not come up." 
 Num 16:15 And Moses was very angry and said to the LORD, "Do not respect their offering. I have not taken one donkey from them, and I have not harmed one of them." 
-Num 16:16 And Moses said to Korah, "Be present, you and all your company, before the LORD, you and they,and Aaron, tomorrow. 
+Num 16:16 And Moses said to Korah, "Be present, you and all your company, before the LORD, you and they, and Aaron, tomorrow. 
 Num 16:17 And let every one of you take his censer and put incense on it, and every one of you bring before the LORD his censer, 250 censers; you also, and Aaron, each his censer." 
 Num 16:18 So every man took his censer and put fire in them and laid incense on them and stood at the entrance of the tent of meeting with Moses and Aaron. 
 Num 16:19 Then Korah assembled all the congregation against them at the entrance of the tent of meeting. And the glory of the LORD appeared to all the congregation. 
@@ -4396,7 +4396,7 @@ Num 22:19 So you, too, please stay here tonight, that I may know what more the L
 Num 22:20 And God came to Balaam at night and said to him, "If the men have come to call you, rise, go with them; but only do what I tell you." 
 Num 22:21 So Balaam rose in the morning and saddled his donkey and went with the princes of Moab. 
 Num 22:22 But God's anger was kindled because he went, and the angel of the LORD took his stand in the way as his adversary. Now he was riding on the donkey, and his two servants were with him. 
-Num 22:23 And the donkey saw the angel of the LORD standing in the road, with a drawn sword in his hand.And the donkey turned aside out of the road and went into the field. And Balaam struck the donkey, to turn her into the road. 
+Num 22:23 And the donkey saw the angel of the LORD standing in the road, with a drawn sword in his hand. And the donkey turned aside out of the road and went into the field. And Balaam struck the donkey, to turn her into the road. 
 Num 22:24 Then the angel of the LORD stood in a narrow path between the vineyards, with a wall on either side. 
 Num 22:25 And when the donkey saw the angel of the LORD, she pushed against the wall and pressed Balaam's foot against the wall. So he struck her again. 
 Num 22:26 Then the angel of the LORD went ahead and stood in a narrow place, where there was no way to turn either to the right or to the left. 
@@ -4897,7 +4897,7 @@ Deu 1:3 In the fortieth year, on the first day of the eleventh month, Moses spok
 Deu 1:4 after he had defeated Sihon the king of the Amorites, who lived in Heshbon, and Og the king of Bashan, who lived in Ashtaroth and in Edrei. 
 Deu 1:5 Beyond the Jordan, in the land of Moab, Moses undertook to explain this law, saying, 
 Deu 1:6 "The LORD our God said to us in Horeb, 'You have stayed long enough at this mountain. 
-Deu 1:7 Turn and take your journey, and go to the hill country of the Amorites and to all their neighbors in the Arabah, in the hill country and in the lowland and in the Negeb and by the seacoast, the land of the Canaanites,and Lebanon, as far as the great river, the river Euphrates. 
+Deu 1:7 Turn and take your journey, and go to the hill country of the Amorites and to all their neighbors in the Arabah, in the hill country and in the lowland and in the Negeb and by the seacoast, the land of the Canaanites, and Lebanon, as far as the great river, the river Euphrates. 
 Deu 1:8 See, I have set the land before you. Go in and take possession of the land that the LORD swore to your fathers, to Abraham, to Isaac, and to Jacob, to give to them and to their offspring after them.' 
 Deu 1:9 "At that time I said to you, 'I am not able to bear you by myself. 
 Deu 1:10 The LORD your God has multiplied you, and behold, you are today as numerous as the stars of heaven. 
@@ -5868,7 +5868,7 @@ Jos 1:15 until the LORD gives rest to your brothers as he has to you, and they a
 Jos 1:16 And they answered Joshua, "All that you have commanded us we will do, and wherever you send us we will go. 
 Jos 1:17 Just as we obeyed Moses in all things, so we will obey you. Only may the LORD your God be with you, as he was with Moses! 
 Jos 1:18 Whoever rebels against your commandment and disobeys your words, whatever you command him, shall be put to death. Only be strong and courageous." 
-Jos 2:1 And Joshua the son of Nun sent two men secretly from Shittim as spies, saying, "Go, view the land,especially Jericho." And they went and came into the house of a prostitute whose name was Rahab and lodged there. 
+Jos 2:1 And Joshua the son of Nun sent two men secretly from Shittim as spies, saying, "Go, view the land, especially Jericho." And they went and came into the house of a prostitute whose name was Rahab and lodged there. 
 Jos 2:2 And it was told to the king of Jericho, "Behold, men of Israel have come here tonight to search out the land." 
 Jos 2:3 Then the king of Jericho sent to Rahab, saying, "Bring out the men who have come to you, who entered your house, for they have come to search out all the land." 
 Jos 2:4 But the woman had taken the two men and hidden them. And she said, "True, the men came to me, but I did not know where they were from. 
@@ -6770,7 +6770,7 @@ Jdg 9:14 Then all the trees said to the bramble, 'You come and reign over us.'
 Jdg 9:15 And the bramble said to the trees, 'If in good faith you are anointing me king over you, then come and take refuge in my shade, but if not, let fire come out of the bramble and devour the cedars of Lebanon.' 
 Jdg 9:16 "Now therefore, if you acted in good faith and integrity when you made Abimelech king, and if you have dealt well with Jerubbaal and his house and have done to him as his deeds deserved
 Jdg 9:17 for my father fought for you and risked his life and delivered you from the hand of Midian, 
-Jdg 9:18 and you have risen up against my father's house this day and have killed his sons, seventy men on one stone, and have made Abimelech, the son of his female servant, king over the leaders of Shechem,because he is your relative
+Jdg 9:18 and you have risen up against my father's house this day and have killed his sons, seventy men on one stone, and have made Abimelech, the son of his female servant, king over the leaders of Shechem, because he is your relative
 Jdg 9:19 if you then have acted in good faith and integrity with Jerubbaal and with his house this day, then rejoice in Abimelech, and let him also rejoice in you. 
 Jdg 9:20 But if not, let fire come out from Abimelech and devour the leaders of Shechem and Beth-millo; and let fire come out from the leaders of Shechem and from Beth-millo and devour Abimelech." 
 Jdg 9:21 And Jotham ran away and fled and went to Beer and lived there, because of Abimelech his brother. 
@@ -7009,7 +7009,7 @@ Jdg 18:14 Then the five men who had gone to scout out the country of Laish said 
 Jdg 18:15 And they turned aside there and came to the house of the young Levite, at the home of Micah, and asked him about his welfare. 
 Jdg 18:16 Now the 600 men of the Danites, armed with their weapons of war, stood by the entrance of the gate. 
 Jdg 18:17 And the five men who had gone to scout out the land went up and entered and took the carved image, the ephod, the household gods, and the metal image, while the priest stood by the entrance of the gate with the 600 men armed with weapons of war. 
-Jdg 18:18 And when these went into Micah's house and took the carved image, the ephod, the household gods,and the metal image, the priest said to them, "What are you doing?" 
+Jdg 18:18 And when these went into Micah's house and took the carved image, the ephod, the household gods, and the metal image, the priest said to them, "What are you doing?" 
 Jdg 18:19 And they said to him, "Keep quiet; put your hand on your mouth and come with us and be to us a father and a priest. Is it better for you to be priest to the house of one man, or to be priest to a tribe and clan in Israel?" 
 Jdg 18:20 And the priest's heart was glad. He took the ephod and the household gods and the carved image and went along with the people. 
 Jdg 18:21 So they turned and departed, putting the little ones and the livestock and the goods in front of them. 
@@ -7067,7 +7067,7 @@ Jdg 20:11 So all the men of Israel gathered against the city, united as one man.
 Jdg 20:12 And the tribes of Israel sent men through all the tribe of Benjamin, saying, "What evil is this that has taken place among you? 
 Jdg 20:13 Now therefore give up the men, the worthless fellows in Gibeah, that we may put them to death and purge evil from Israel." But the Benjaminites would not listen to the voice of their brothers, the people of Israel. 
 Jdg 20:14 Then the people of Benjamin came together out of the cities to Gibeah to go out to battle against the people of Israel. 
-Jdg 20:15 And the people of Benjamin mustered out of their cities on that day 26,000 men who drew the sword,besides the inhabitants of Gibeah, who mustered 700 chosen men. 
+Jdg 20:15 And the people of Benjamin mustered out of their cities on that day 26,000 men who drew the sword, besides the inhabitants of Gibeah, who mustered 700 chosen men. 
 Jdg 20:16 Among all these were 700 chosen men who were left-handed; every one could sling a stone at a hair and not miss. 
 Jdg 20:17 And the men of Israel, apart from Benjamin, mustered 400,000 men who drew the sword; all these were men of war. 
 Jdg 20:18 The people of Israel arose and went up to Bethel and inquired of God, "Who shall go up first for us to fight against the people of Benjamin?" And the LORD said, "Judah shall go up first." 
@@ -9069,7 +9069,7 @@ Rut 4:22 Obed fathered Jesse, and Jesse fathered David.
 1Ki 9:17 so Solomon rebuilt Gezer) and Lower Beth-horon 
 1Ki 9:18 and Baalath and Tamar in the wilderness, in the land of Judah, 
 1Ki 9:19 and all the store cities that Solomon had, and the cities for his chariots, and the cities for his horsemen, and whatever Solomon desired to build in Jerusalem, in Lebanon, and in all the land of his dominion. 
-1Ki 9:20 All the people who were left of the Amorites, the Hittites, the Perizzites, the Hivites, and the Jebusites,who were not of the people of Israel- 
+1Ki 9:20 All the people who were left of the Amorites, the Hittites, the Perizzites, the Hivites, and the Jebusites, who were not of the people of Israel- 
 1Ki 9:21 their descendants who were left after them in the land, whom the people of Israel were unable to devote to destruction- these Solomon drafted to be slaves, and so they are to this day. 
 1Ki 9:22 But of the people of Israel Solomon made no slaves. They were the soldiers, they were his officials, his commanders, his captains, his chariot commanders and his horsemen. 
 1Ki 9:23 These were the chief officers who were over Solomon's work: 550 who had charge of the people who carried on the work. 
@@ -9349,7 +9349,7 @@ Rut 4:22 Obed fathered Jesse, and Jesse fathered David.
 1Ki 18:7 And as Obadiah was on the way, behold, Elijah met him. And Obadiah recognized him and fell on his face and said, "Is it you, my lord Elijah?" 
 1Ki 18:8 And he answered him, "It is I. Go, tell your lord, 'Behold, Elijah is here.'" 
 1Ki 18:9 And he said, "How have I sinned, that you would give your servant into the hand of Ahab, to kill me? 
-1Ki 18:10 As the LORD your God lives, there is no nation or kingdom where my lord has not sent to seek you.And when they would say, 'He is not here,' he would take an oath of the kingdom or nation, that they had not found you. 
+1Ki 18:10 As the LORD your God lives, there is no nation or kingdom where my lord has not sent to seek you. And when they would say, 'He is not here,' he would take an oath of the kingdom or nation, that they had not found you. 
 1Ki 18:11 And now you say, 'Go, tell your lord, "Behold, Elijah is here."' 
 1Ki 18:12 And as soon as I have gone from you, the Spirit of the LORD will carry you I know not where. And so, when I come and tell Ahab and he cannot find you, he will kill me, although I your servant have feared the LORD from my youth. 
 1Ki 18:13 Has it not been told my lord what I did when Jezebel killed the prophets of the LORD, how I hid a hundred men of the LORD's prophets by fifties in a cave and fed them with bread and water? 
@@ -9437,7 +9437,7 @@ Rut 4:22 Obed fathered Jesse, and Jesse fathered David.
 1Ki 20:28 And a man of God came near and said to the king of Israel, "Thus says the LORD, 'Because the Syrians have said, "The LORD is a god of the hills but he is not a god of the valleys," therefore I will give all this great multitude into your hand, and you shall know that I am the LORD.'" 
 1Ki 20:29 And they encamped opposite one another seven days. Then on the seventh day the battle was joined. And the people of Israel struck down of the Syrians 100,000 foot soldiers in one day. 
 1Ki 20:30 And the rest fled into the city of Aphek, and the wall fell upon 27,000 men who were left. Ben-hadad also fled and entered an inner chamber in the city. 
-1Ki 20:31 And his servants said to him, "Behold now, we have heard that the kings of the house of Israel are merciful kings. Let us put sackcloth around our waists and ropes on our heads and go out to the king of Israel.Perhaps he will spare your life." 
+1Ki 20:31 And his servants said to him, "Behold now, we have heard that the kings of the house of Israel are merciful kings. Let us put sackcloth around our waists and ropes on our heads and go out to the king of Israel. Perhaps he will spare your life." 
 1Ki 20:32 So they tied sackcloth around their waists and put ropes on their heads and went to the king of Israel and said, "Your servant Ben-hadad says, 'Please, let me live.'"And he said, "Does he still live? He is my brother." 
 1Ki 20:33 Now the men were watching for a sign, and they quickly took it up from him and said, "Yes, your brother Ben-hadad." Then he said, "Go and bring him." Then Ben-hadad came out to him, and he caused him to come up into the chariot. 
 1Ki 20:34 And Ben-hadad said to him, "The cities that my father took from your father I will restore, and you may establish bazaars for yourself in Damascus, as my father did in Samaria." And Ahab said, "I will let you go on these terms." So he made a covenant with him and let him go. 
@@ -11925,7 +11925,7 @@ Rut 4:22 Obed fathered Jesse, and Jesse fathered David.
 2Ch 33:16 He also restored the altar of the LORD and offered on it sacrifices of peace offerings and of thanksgiving, and he commanded Judah to serve the LORD, the God of Israel. 
 2Ch 33:17 Nevertheless, the people still sacrificed at the high places, but only to the LORD their God. 
 2Ch 33:18 Now the rest of the acts of Manasseh, and his prayer to his God, and the words of the seers who spoke to him in the name of the LORD, the God of Israel, behold, they are in the Chronicles of the Kings of Israel. 
-2Ch 33:19 And his prayer, and how God was moved by his entreaty, and all his sin and his faithlessness, and the sites on which he built high places and set up the Asherim and the images, before he humbled himself,behold, they are written in the Chronicles of the Seers. 
+2Ch 33:19 And his prayer, and how God was moved by his entreaty, and all his sin and his faithlessness, and the sites on which he built high places and set up the Asherim and the images, before he humbled himself, behold, they are written in the Chronicles of the Seers. 
 2Ch 33:20 So Manasseh slept with his fathers, and they buried him in his house, and Amon his son reigned in his place. 
 2Ch 33:21 Amon was twenty-two years old when he began to reign, and he reigned two years in Jerusalem. 
 2Ch 33:22 And he did what was evil in the sight of the LORD, as Manasseh his father had done. Amon sacrificed to all the images that Manasseh his father had made, and served them. 
@@ -14174,7 +14174,7 @@ Psa 19:4 Their measuring line goes out through all the earth, and their words to
 Psa 19:5 which comes out like a bridegroom leaving his chamber, and, like a strong man, runs its course with joy. 
 Psa 19:6 Its rising is from the end of the heavens, and its circuit to the end of them, and there is nothing hidden from its heat. 
 Psa 19:7 The law of the LORD is perfect, reviving the soul; the testimony of the LORD is sure, making wise the simple; 
-Psa 19:8 the precepts of the LORD are right, rejoicing the heart; the commandment of the LORD is pure,enlightening the eyes; 
+Psa 19:8 the precepts of the LORD are right, rejoicing the heart; the commandment of the LORD is pure, enlightening the eyes; 
 Psa 19:9 the fear of the LORD is clean, enduring forever; the rules of the LORD are true, and righteous altogether. 
 Psa 19:10 More to be desired are they than gold, even much fine gold; sweeter also than honey and drippings of the honeycomb. 
 Psa 19:11 Moreover, by them is your servant warned; in keeping them there is great reward. 
@@ -14535,7 +14535,7 @@ Psa 40:8 I desire to do your will, O my God; your law is within my heart."
 Psa 40:9 I have told the glad news of deliverance in the great congregation; behold, I have not restrained my lips, as you know, O LORD. 
 Psa 40:10 I have not hidden your deliverance within my heart; I have spoken of your faithfulness and your salvation; I have not concealed your steadfast love and your faithfulness from the great congregation. 
 Psa 40:11 As for you, O LORD, you will not restrain your mercy from me; your steadfast love and your faithfulness will ever preserve me! 
-Psa 40:12 For evils have encompassed me beyond number; my iniquities have overtaken me, and I cannot see;they are more than the hairs of my head; my heart fails me. 
+Psa 40:12 For evils have encompassed me beyond number; my iniquities have overtaken me, and I cannot see; they are more than the hairs of my head; my heart fails me. 
 Psa 40:13 Be pleased, O LORD, to deliver me! O LORD, make haste to help me! 
 Psa 40:14 Let those be put to shame and disappointed altogether who seek to snatch away my life; let those be turned back and brought to dishonor who desire my hurt! 
 Psa 40:15 Let those be appalled because of their shame who say to me, "Aha, Aha!" 
@@ -14838,7 +14838,7 @@ Psa 62:9 Those of low estate are but a breath; those of high estate are a delusi
 Psa 62:10 Put no trust in extortion; set no vain hopes on robbery; if riches increase, set not your heart on them. 
 Psa 62:11 Once God has spoken; twice have I heard this: that power belongs to God, 
 Psa 62:12 and that to you, O Lord, belongs steadfast love. For you will render to a man according to his work. 
-Psa 63:1 A PSALM OF DAVID, WHEN HE WAS IN THE WILDERNESS OF JUDAH. O God, you are my God;earnestly I seek you; my soul thirsts for you; my flesh faints for you, as in a dry and weary land where there is no water. 
+Psa 63:1 A PSALM OF DAVID, WHEN HE WAS IN THE WILDERNESS OF JUDAH. O God, you are my God; earnestly I seek you; my soul thirsts for you; my flesh faints for you, as in a dry and weary land where there is no water. 
 Psa 63:2 So I have looked upon you in the sanctuary, beholding your power and glory. 
 Psa 63:3 Because your steadfast love is better than life, my lips will praise you. 
 Psa 63:4 So I will bless you as long as I live; in your name I will lift up my hands. 
@@ -15015,7 +15015,7 @@ Psa 72:13 He has pity on the weak and the needy, and saves the lives of the need
 Psa 72:14 From oppression and violence he redeems their life, and precious is their blood in his sight. 
 Psa 72:15 Long may he live; may gold of Sheba be given to him! May prayer be made for him continually, and blessings invoked for him all the day! 
 Psa 72:16 May there be abundance of grain in the land; on the tops of the mountains may it wave; may its fruit be like Lebanon; and may people blossom in the cities like the grass of the field! 
-Psa 72:17 May his name endure forever, his fame continue as long as the sun! May people be blessed in him,all nations call him blessed! 
+Psa 72:17 May his name endure forever, his fame continue as long as the sun! May people be blessed in him, all nations call him blessed! 
 Psa 72:18 Blessed be the LORD, the God of Israel, who alone does wondrous things. 
 Psa 72:19 Blessed be his glorious name forever; may the whole earth be filled with his glory! Amen and Amen! 
 Psa 72:20 The prayers of David, the son of Jesse, are ended. BOOK THREE 
@@ -15430,7 +15430,7 @@ Psa 93:2 Your throne is established from of old; you are from everlasting.
 Psa 93:3 The floods have lifted up, O LORD, the floods have lifted up their voice; the floods lift up their roaring. 
 Psa 93:4 Mightier than the thunders of many waters, mightier than the waves of the sea, the LORD on high is mighty! 
 Psa 93:5 Your decrees are very trustworthy; holiness befits your house, O LORD, forevermore. 
-Psa 94:1 O LORD, God of vengeance,O God of vengeance, shine forth!! 
+Psa 94:1 O LORD, God of vengeance, O God of vengeance, shine forth!! 
 Psa 94:2 Rise up, O judge of the earth; repay to the proud what they deserve! 
 Psa 94:3 O LORD, how long shall the wicked, how long shall the wicked exult? 
 Psa 94:4 They pour out their arrogant words; all the evildoers boast. 
@@ -15570,7 +15570,7 @@ Psa 103:19 The LORD has established his throne in the heavens, and his kingdom r
 Psa 103:20 Bless the LORD, O you his angels, you mighty ones who do his word, obeying the voice of his word! 
 Psa 103:21 Bless the LORD, all his hosts, his ministers, who do his will! 
 Psa 103:22 Bless the LORD, all his works, in all places of his dominion. Bless the LORD, O my soul! 
-Psa 104:1 Bless the LORD, O my soul!O LORD my God, you are very great! You are clothed with splendor and majesty, 
+Psa 104:1 Bless the LORD, O my soul! O LORD my God, you are very great! You are clothed with splendor and majesty, 
 Psa 104:2 covering yourself with light as with a garment, stretching out the heavens like a tent. 
 Psa 104:3 He lays the beams of his chambers on the waters; he makes the clouds his chariot; he rides on the wings of the wind; 
 Psa 104:4 he makes his messengers winds, his ministers a flaming fire. 
@@ -16221,7 +16221,7 @@ Psa 136:23 It is he who remembered us in our low estate, for his steadfast love 
 Psa 136:24 and rescued us from our foes, for his steadfast love endures forever; 
 Psa 136:25 he who gives food to all flesh, for his steadfast love endures forever. 
 Psa 136:26 Give thanks to the God of heaven, for his steadfast love endures forever. 
-Psa 137:1 By the waters of Babylon,there we sat down and wept, when we remembered Zion. 
+Psa 137:1 By the waters of Babylon, there we sat down and wept, when we remembered Zion. 
 Psa 137:2 On the willows there we hung up our lyres. 
 Psa 137:3 For there our captors required of us songs, and our tormentors, mirth, saying, "Sing us one of the songs of Zion!" 
 Psa 137:4 How shall we sing the LORD's song in a foreign land? 
@@ -16601,7 +16601,7 @@ Pro 7:24 And now, O sons, listen to me, and be attentive to the words of my mout
 Pro 7:25 Let not your heart turn aside to her ways; do not stray into her paths,
 Pro 7:26 for many a victim has she laid low, and all her slain are a mighty throng. 
 Pro 7:27 Her house is the way to Sheol, going down to the chambers of death. 
-Pro 8:1 Does not wisdom call?Does not understanding raise her voice? 
+Pro 8:1 Does not wisdom call? Does not understanding raise her voice? 
 Pro 8:2 On the heights beside the way, at the crossroads she takes her stand; 
 Pro 8:3 beside the gates in front of the town, at the entrance of the portals she cries aloud: 
 Pro 8:4 "To you, O men, I call, and my cry is to the children of man. 
@@ -16637,7 +16637,7 @@ Pro 8:33 Hear instruction and be wise, and do not neglect it.
 Pro 8:34 Blessed is the one who listens to me, watching daily at my gates, waiting beside my doors. 
 Pro 8:35 For whoever finds me finds life and obtains favor from the LORD, 
 Pro 8:36 but he who fails to find me injures himself; all who hate me love death." 
-Pro 9:1 Wisdom has built her house;she has hewn her seven pillars. 
+Pro 9:1 Wisdom has built her house; she has hewn her seven pillars. 
 Pro 9:2 She has slaughtered her beasts; she has mixed her wine; she has also set her table. 
 Pro 9:3 She has sent out her young women to call from the highest places in the town, 
 Pro 9:4 "Whoever is simple, let him turn in here!" To him who lacks sense she says, 
@@ -17078,7 +17078,7 @@ Pro 23:32 In the end it bites like a serpent and stings like an adder.
 Pro 23:33 Your eyes will see strange things, and your heart utter perverse things. 
 Pro 23:34 You will be like one who lies down in the midst of the sea, like one who lies on the top of a mast. 
 Pro 23:35 "They struck me," you will say, "but I was not hurt; they beat me, but I did not feel it. When shall I awake? I must have another drink." 
-Pro 24:1 Be not envious of evil men,nor desire to be with them, 
+Pro 24:1 Be not envious of evil men, nor desire to be with them, 
 Pro 24:2 for their hearts devise violence, and their lips talk of trouble. 
 Pro 24:3 By wisdom a house is built, and by understanding it is established; 
 Pro 24:4 by knowledge the rooms are filled with all precious and pleasant riches. 
@@ -17457,7 +17457,7 @@ Ecc 7:26 And I find something more bitter than death: the woman whose heart is s
 Ecc 7:27 Behold, this is what I found, says the Preacher, while adding one thing to another to find the scheme of things
 Ecc 7:28 which my soul has sought repeatedly, but I have not found. One man among a thousand I found, but a woman among all these I have not found.
 Ecc 7:29 See, this alone I found, that God made man upright, but they have sought out many schemes. 
-Ecc 8:1 Who is like the wise?And who knows the interpretation of a thing? A man's wisdom makes his face shine, and the hardness of his face is changed. 
+Ecc 8:1 Who is like the wise? And who knows the interpretation of a thing? A man's wisdom makes his face shine, and the hardness of his face is changed. 
 Ecc 8:2 I say: Keep the king's command, because of God's oath to him. 
 Ecc 8:3 Be not hasty to go from his presence. Do not take your stand in an evil cause, for he does whatever he pleases. 
 Ecc 8:4 For the word of the king is supreme, and who may say to him, "What are you doing?" 
@@ -17613,7 +17613,7 @@ Sol 5:13 His cheeks are like beds of spices, mounds of sweet-smelling herbs. His
 Sol 5:14 His arms are rods of gold, set with jewels. His body is polished ivory, bedecked with sapphires. 
 Sol 5:15 His legs are alabaster columns, set on bases of gold. His appearance is like Lebanon, choice as the cedars. 
 Sol 5:16 His mouth is most sweet, and he is altogether desirable. This is my beloved and this is my friend, O daughters of Jerusalem. 
-Sol 6:1 Where has your beloved gone,O most beautiful among women? Where has your beloved turned, that we may seek him with you? 
+Sol 6:1 Where has your beloved gone, O most beautiful among women? Where has your beloved turned, that we may seek him with you? 
 Sol 6:2 My beloved has gone down to his garden to the beds of spices, to graze in the gardens and to gather lilies. 
 Sol 6:3 I am my beloved's and my beloved is mine; he grazes among the lilies. 
 Sol 6:4 You are beautiful as Tirzah, my love, lovely as Jerusalem, awesome as an army with banners. 
@@ -18075,7 +18075,7 @@ Isa 22:21 and I will clothe him with your robe, and will bind your sash on him, 
 Isa 22:22 And I will place on his shoulder the key of the house of David. He shall open, and none shall shut; and he shall shut, and none shall open. 
 Isa 22:23 And I will fasten him like a peg in a secure place, and he will become a throne of honor to his father's house. 
 Isa 22:24 And they will hang on him the whole honor of his father's house, the offspring and issue, every small vessel, from the cups to all the flagons. 
-Isa 22:25 In that day, declares the LORD of hosts, the peg that was fastened in a secure place will give way,and it will be cut down and fall, and the load that was on it will be cut off, for the LORD has spoken." 
+Isa 22:25 In that day, declares the LORD of hosts, the peg that was fastened in a secure place will give way, and it will be cut down and fall, and the load that was on it will be cut off, for the LORD has spoken." 
 Isa 23:1 The oracle concerning Tyre. Wail, O ships of Tarshish, for Tyre is laid waste, without house or harbor! From the land of Cyprus it is revealed to them. 
 Isa 23:2 Be still, O inhabitants of the coast; the merchants of Sidon, who cross the sea, have filled you. 
 Isa 23:3 And on many waters your revenue was the grain of Shihor, the harvest of the Nile; you were the merchant of the nations. 
@@ -18117,7 +18117,7 @@ Isa 24:20 The earth staggers like a drunken man; it sways like a hut; its transg
 Isa 24:21 On that day the LORD will punish the host of heaven, in heaven, and the kings of the earth, on the earth. 
 Isa 24:22 They will be gathered together as prisoners in a pit; they will be shut up in a prison, and after many days they will be punished. 
 Isa 24:23 Then the moon will be confounded and the sun ashamed, for the LORD of hosts reigns on Mount Zion and in Jerusalem, and his glory will be before his elders. 
-Isa 25:1 O LORD, you are my God;I will exalt you; I will praise your name, for you have done wonderful things, plans formed of old, faithful and sure. 
+Isa 25:1 O LORD, you are my God; I will exalt you; I will praise your name, for you have done wonderful things, plans formed of old, faithful and sure. 
 Isa 25:2 For you have made the city a heap, the fortified city a ruin; the foreigners' palace is a city no more; it will never be rebuilt. 
 Isa 25:3 Therefore strong peoples will glorify you; cities of ruthless nations will fear you. 
 Isa 25:4 For you have been a stronghold to the poor, a stronghold to the needy in his distress, a shelter from the storm and a shade from the heat; for the breath of the ruthless is like a storm against a wall, 
@@ -18192,7 +18192,7 @@ Isa 28:26 For he is rightly instructed; his God teaches him.
 Isa 28:27 Dill is not threshed with a threshing sledge, nor is a cart wheel rolled over cumin, but dill is beaten out with a stick, and cumin with a rod. 
 Isa 28:28 Does one crush grain for bread? No, he does not thresh it forever; when he drives his cart wheel over it with his horses, he does not crush it. 
 Isa 28:29 This also comes from the LORD of hosts; he is wonderful in counsel and excellent in wisdom. 
-Isa 29:1 Ah, Ariel, Ariel,the city where David encamped! Add year to year; let the feasts run their round. 
+Isa 29:1 Ah, Ariel, Ariel, the city where David encamped! Add year to year; let the feasts run their round. 
 Isa 29:2 Yet I will distress Ariel, and there shall be moaning and lamentation, and she shall be to me like an Ariel. 
 Isa 29:3 And I will encamp against you all around, and will besiege you with towers and I will raise siegeworks against you. 
 Isa 29:4 And you will be brought low; from the earth you shall speak, and from the dust your speech will be bowed down; your voice shall come from the ground like the voice of a ghost, and from the dust your speech shall whisper. 
@@ -18278,7 +18278,7 @@ Isa 32:17 And the effect of righteousness will be peace, and the result of right
 Isa 32:18 My people will abide in a peaceful habitation, in secure dwellings, and in quiet resting places. 
 Isa 32:19 And it will hail when the forest falls down, and the city will be utterly laid low. 
 Isa 32:20 Happy are you who sow beside all waters, who let the feet of the ox and the donkey range free. 
-Isa 33:1 Ah, you destroyer,who yourself have not been destroyed, you traitor, whom none has betrayed! When you have ceased to destroy, you will be destroyed; and when you have finished betraying, they will betray you. 
+Isa 33:1 Ah, you destroyer, who yourself have not been destroyed, you traitor, whom none has betrayed! When you have ceased to destroy, you will be destroyed; and when you have finished betraying, they will betray you. 
 Isa 33:2 O LORD, be gracious to us; we wait for you. Be our arm every morning, our salvation in the time of trouble. 
 Isa 33:3 At the tumultuous noise peoples flee; when you lift yourself up, nations are scattered, 
 Isa 33:4 and your spoil is gathered as the caterpillar gathers; as locusts leap, it is leapt upon. 
@@ -18302,7 +18302,7 @@ Isa 33:21 But there the LORD in majesty will be for us a place of broad rivers a
 Isa 33:22 For the LORD is our judge; the LORD is our lawgiver; the LORD is our king; he will save us. 
 Isa 33:23 Your cords hang loose; they cannot hold the mast firm in its place or keep the sail spread out. Then prey and spoil in abundance will be divided; even the lame will take the prey. 
 Isa 33:24 And no inhabitant will say, "I am sick"; the people who dwell there will be forgiven their iniquity. 
-Isa 34:1 Draw near, O nations, to hear,and give attention, O peoples! Let the earth hear, and all that fills it; the world, and all that comes from it. 
+Isa 34:1 Draw near, O nations, to hear, and give attention, O peoples! Let the earth hear, and all that fills it; the world, and all that comes from it. 
 Isa 34:2 For the LORD is enraged against all the nations, and furious against all their host; he has devoted them to destruction, has given them over for slaughter. 
 Isa 34:3 Their slain shall be cast out, and the stench of their corpses shall rise; the mountains shall flow with their blood. 
 Isa 34:4 All the host of heaven shall rot away, and the skies roll up like a scroll. All their host shall fall, as leaves fall from the vine, like leaves falling from the fig tree. 
@@ -18613,7 +18613,7 @@ Isa 47:12 Stand fast in your enchantments and your many sorceries, with which yo
 Isa 47:13 You are wearied with your many counsels; let them stand forth and save you, those who divide the heavens, who gaze at the stars, who at the new moons make known what shall come upon you. 
 Isa 47:14 Behold, they are like stubble; the fire consumes them; they cannot deliver themselves from the power of the flame. No coal for warming oneself is this, no fire to sit before! 
 Isa 47:15 Such to you are those with whom you have labored, who have done business with you from your youth; they wander about each in his own direction; there is no one to save you. 
-Isa 48:1 Hear this, O house of Jacob,who are called by the name of Israel, and who came from the waters of Judah, who swear by the name of the LORD and confess the God of Israel, but not in truth or right. 
+Isa 48:1 Hear this, O house of Jacob, who are called by the name of Israel, and who came from the waters of Judah, who swear by the name of the LORD and confess the God of Israel, but not in truth or right. 
 Isa 48:2 For they call themselves after the holy city, and stay themselves on the God of Israel; the LORD of hosts is his name. 
 Isa 48:3 "The former things I declared of old; they went out from my mouth and I announced them; then suddenly I did them and they came to pass. 
 Isa 48:4 Because I know that you are obstinate, and your neck is an iron sinew and your forehead brass, 
@@ -18635,7 +18635,7 @@ Isa 48:19 your offspring would have been like the sand, and your descendants lik
 Isa 48:20 Go out from Babylon, flee from Chaldea, declare this with a shout of joy, proclaim it, send it out to the end of the earth; say, "The LORD has redeemed his servant Jacob!" 
 Isa 48:21 They did not thirst when he led them through the deserts; he made water flow for them from the rock; he split the rock and the water gushed out. 
 Isa 48:22 "There is no peace," says the LORD, "for the wicked." 
-Isa 49:1 Listen to me, O coastlands,and give attention, you peoples from afar. The LORD called me from the womb, from the body of my mother he named my name. 
+Isa 49:1 Listen to me, O coastlands, and give attention, you peoples from afar. The LORD called me from the womb, from the body of my mother he named my name. 
 Isa 49:2 He made my mouth like a sharp sword; in the shadow of his hand he hid me; he made me a polished arrow; in his quiver he hid me away. 
 Isa 49:3 And he said to me, "You are my servant, Israel, in whom I will be glorified." 
 Isa 49:4 But I said, "I have labored in vain; I have spent my strength for nothing and vanity; yet surely my right is with the LORD, and my recompense with my God." 
@@ -18764,7 +18764,7 @@ Isa 56:9 All you beasts of the field, come to devour- all you beasts in the fore
 Isa 56:10 His watchmen are blind; they are all without knowledge; they are all silent dogs; they cannot bark, dreaming, lying down, loving to slumber. 
 Isa 56:11 The dogs have a mighty appetite; they never have enough. But they are shepherds who have no understanding; they have all turned to their own way, each to his own gain, one and all. 
 Isa 56:12 "Come," they say, "let me get wine; let us fill ourselves with strong drink; and tomorrow will be like this day, great beyond measure." 
-Isa 57:1 The righteous man perishes,and no one lays it to heart; devout men are taken away, while no one understands. For the righteous man is taken away from calamity; 
+Isa 57:1 The righteous man perishes, and no one lays it to heart; devout men are taken away, while no one understands. For the righteous man is taken away from calamity; 
 Isa 57:2 he enters into peace; they rest in their beds who walk in their uprightness. 
 Isa 57:3 But you, draw near, sons of the sorceress, offspring of the adulterer and the loose woman. 
 Isa 57:4 Whom are you mocking? Against whom do you open your mouth wide and stick out your tongue? Are you not children of transgression, the offspring of deceit, 
@@ -18935,7 +18935,7 @@ Isa 66:11 that you may nurse and be satisfied from her consoling breast; that yo
 Isa 66:12 For thus says the LORD: "Behold, I will extend peace to her like a river, and the glory of the nations like an overflowing stream; and you shall nurse, you shall be carried upon her hip, and bounced upon her knees. 
 Isa 66:13 As one whom his mother comforts, so I will comfort you; you shall be comforted in Jerusalem. 
 Isa 66:14 You shall see, and your heart shall rejoice; your bones shall flourish like the grass; and the hand of the LORD shall be known to his servants, and he shall show his indignation against his enemies. 
-Isa 66:15 "For behold, the LORD will come in fire, and his chariots like the whirlwind, to render his anger in fury,and his rebuke with flames of fire. 
+Isa 66:15 "For behold, the LORD will come in fire, and his chariots like the whirlwind, to render his anger in fury, and his rebuke with flames of fire. 
 Isa 66:16 For by fire will the LORD enter into judgment, and by his sword, with all flesh; and those slain by the LORD shall be many. 
 Isa 66:17 "Those who sanctify and purify themselves to go into the gardens, following one in the midst, eating pig's flesh and the abomination and mice, shall come to an end together, declares the LORD. 
 Isa 66:18 "For I know their works and their thoughts, and the time is coming to gather all nations and tongues. And they shall come and shall see my glory, 
@@ -19155,7 +19155,7 @@ Jer 7:34 And I will silence in the cities of Judah and in the streets of Jerusal
 Jer 8:1 "At that time, declares the LORD, the bones of the kings of Judah, the bones of its officials, the bones of the priests, the bones of the prophets, and the bones of the inhabitants of Jerusalem shall be brought out of their tombs. 
 Jer 8:2 And they shall be spread before the sun and the moon and all the host of heaven, which they have loved and served, which they have gone after, and which they have sought and worshiped. And they shall not be gathered or buried. They shall be as dung on the surface of the ground. 
 Jer 8:3 Death shall be preferred to life by all the remnant that remains of this evil family in all the places where I have driven them, declares the LORD of hosts. 
-Jer 8:4 "You shall say to them, Thus says the LORD: When men fall, do they not rise again? If one turns away,does he not return? 
+Jer 8:4 "You shall say to them, Thus says the LORD: When men fall, do they not rise again? If one turns away, does he not return? 
 Jer 8:5 Why then has this people turned away in perpetual backsliding? They hold fast to deceit; they refuse to return. 
 Jer 8:6 I have paid attention and listened, but they have not spoken rightly; no man relents of his evil, saying, 'What have I done?' Everyone turns to his own course, like a horse plunging headlong into battle. 
 Jer 8:7 Even the stork in the heavens knows her times, and the turtledove, swallow, and crane keep the time of their coming, but my people know not the rules of the LORD. 
@@ -19785,7 +19785,7 @@ Jer 33:8 I will cleanse them from all the guilt of their sin against me, and I w
 Jer 33:9 And this city shall be to me a name of joy, a praise and a glory before all the nations of the earth who shall hear of all the good that I do for them. They shall fear and tremble because of all the good and all the prosperity I provide for it. 
 Jer 33:10 "Thus says the LORD: In this place of which you say, 'It is a waste without man or beast,' in the cities of Judah and the streets of Jerusalem that are desolate, without man or inhabitant or beast, there shall be heard again 
 Jer 33:11 the voice of mirth and the voice of gladness, the voice of the bridegroom and the voice of the bride, the voices of those who sing, as they bring thank offerings to the house of the LORD: "' Give thanks to the LORD of hosts, for the LORD is good, for his steadfast love endures forever!' For I will restore the fortunes of the land as at first, says the LORD. 
-Jer 33:12 "Thus says the LORD of hosts: In this place that is waste, without man or beast, and in all of its cities,there shall again be habitations of shepherds resting their flocks. 
+Jer 33:12 "Thus says the LORD of hosts: In this place that is waste, without man or beast, and in all of its cities, there shall again be habitations of shepherds resting their flocks. 
 Jer 33:13 In the cities of the hill country, in the cities of the Shephelah, and in the cities of the Negeb, in the land of Benjamin, the places about Jerusalem, and in the cities of Judah, flocks shall again pass under the hands of the one who counts them, says the LORD. 
 Jer 33:14 "Behold, the days are coming, declares the LORD, when I will fulfill the promise I made to the house of Israel and the house of Judah. 
 Jer 33:15 In those days and at that time I will cause a righteous Branch to spring up for David, and he shall execute justice and righteousness in the land. 
@@ -20079,7 +20079,7 @@ Jer 47:4 because of the day that is coming to destroy all the Philistines, to cu
 Jer 47:5 Baldness has come upon Gaza; Ashkelon has perished. O remnant of their valley, how long will you gash yourselves? 
 Jer 47:6 Ah, sword of the LORD! How long till you are quiet? Put yourself into your scabbard; rest and be still! 
 Jer 47:7 How can it be quiet when the LORD has given it a charge? Against Ashkelon and against the seashore he has appointed it." 
-Jer 48:1 Concerning Moab.Thus says the LORD of hosts, the God of Israel: "Woe to Nebo, for it is laid waste! Kiriathaim is put to shame, it is taken; the fortress is put to shame and broken down; 
+Jer 48:1 Concerning Moab. Thus says the LORD of hosts, the God of Israel: "Woe to Nebo, for it is laid waste! Kiriathaim is put to shame, it is taken; the fortress is put to shame and broken down; 
 Jer 48:2 the renown of Moab is no more. In Heshbon they planned disaster against her: 'Come, let us cut her off from being a nation!' You also, O Madmen, shall be brought to silence; the sword shall pursue you. 
 Jer 48:3 "Hark! A cry from Horonaim, 'Desolation and great destruction!' 
 Jer 48:4 Moab is destroyed; her little ones have made a cry. 
@@ -20126,7 +20126,7 @@ Jer 48:44 He who flees from the terror shall fall into the pit, and he who climb
 Jer 48:45 "In the shadow of Heshbon fugitives stop without strength, for fire came out from Heshbon, flame from the house of Sihon; it has destroyed the forehead of Moab, the crown of the sons of tumult. 
 Jer 48:46 Woe to you, O Moab! The people of Chemosh are undone, for your sons have been taken captive, and your daughters into captivity. 
 Jer 48:47 Yet I will restore the fortunes of Moab in the latter days, declares the LORD." Thus far is the judgment on Moab. 
-Jer 49:1 Concerning the Ammonites.Thus says the LORD: "Has Israel no sons? Has he no heir? Why then has Milcom dispossessed Gad, and his people settled in its cities? 
+Jer 49:1 Concerning the Ammonites. Thus says the LORD: "Has Israel no sons? Has he no heir? Why then has Milcom dispossessed Gad, and his people settled in its cities? 
 Jer 49:2 Therefore, behold, the days are coming, declares the LORD, when I will cause the battle cry to be heard against Rabbah of the Ammonites; it shall become a desolate mound, and its villages shall be burned with fire; then Israel shall dispossess those who dispossessed him, says the LORD. 
 Jer 49:3 "Wail, O Heshbon, for Ai is laid waste! Cry out, O daughters of Rabbah! put on sackcloth, lament, and run to and fro among the hedges! For Milcom shall go into exile, with his priests and his officials. 
 Jer 49:4 Why do you boast of your valleys, O faithless daughter, who trusted in her treasures, saying, 'Who will come against me?' 
@@ -20419,7 +20419,7 @@ Lam 3:63 Behold their sitting and their rising; I am the object of their taunts.
 Lam 3:64 "You will repay them, O LORD, according to the work of their hands. 
 Lam 3:65 You will give them dullness of heart; your curse will be on them. 
 Lam 3:66 You will pursue them in anger and destroy them from under your heavens, O LORD." 
-Lam 4:1 How the gold has grown dim,how the pure gold is changed! The holy stones lie scattered at the head of every street. 
+Lam 4:1 How the gold has grown dim, how the pure gold is changed! The holy stones lie scattered at the head of every street. 
 Lam 4:2 The precious sons of Zion, worth their weight in fine gold, how they are regarded as earthen pots, the work of a potter's hands! 
 Lam 4:3 Even jackals offer the breast; they nurse their young, but the daughter of my people has become cruel, like the ostriches in the wilderness. 
 Lam 4:4 The tongue of the nursing infant sticks to the roof of its mouth for thirst; the children beg for food, but no one gives to them. 
@@ -20691,7 +20691,7 @@ Eze 12:9 "Son of man, has not the house of Israel, the rebellious house, said to
 Eze 12:10 Say to them, 'Thus says the Lord GOD: This oracle concerns the prince in Jerusalem and all the house of Israel who are in it.' 
 Eze 12:11 Say, 'I am a sign for you: as I have done, so shall it be done to them. They shall go into exile, into captivity.' 
 Eze 12:12 And the prince who is among them shall lift his baggage upon his shoulder at dusk, and shall go out. They shall dig through the wall to bring him out through it. He shall cover his face, that he may not see the land with his eyes. 
-Eze 12:13 And I will spread my net over him, and he shall be taken in my snare. And I will bring him to Babylon,the land of the Chaldeans, yet he shall not see it, and he shall die there. 
+Eze 12:13 And I will spread my net over him, and he shall be taken in my snare. And I will bring him to Babylon, the land of the Chaldeans, yet he shall not see it, and he shall die there. 
 Eze 12:14 And I will scatter toward every wind all who are around him, his helpers and all his troops, and I will unsheathe the sword after them. 
 Eze 12:15 And they shall know that I am the LORD, when I disperse them among the nations and scatter them among the countries. 
 Eze 12:16 But I will let a few of them escape from the sword, from famine and pestilence, that they may declare all their abominations among the nations where they go, and may know that I am the LORD." 
@@ -21833,7 +21833,7 @@ Dan 3:24 Then King Nebuchadnezzar was astonished and rose up in haste. He declar
 Dan 3:25 He answered and said, "But I see four men unbound, walking in the midst of the fire, and they are not hurt; and the appearance of the fourth is like a son of the gods." 
 Dan 3:26 Then Nebuchadnezzar came near to the door of the burning fiery furnace; he declared, "Shadrach, Meshach, and Abednego, servants of the Most High God, come out, and come here!" Then Shadrach, Meshach, and Abednego came out from the fire. 
 Dan 3:27 And the satraps, the prefects, the governors, and the king's counselors gathered together and saw that the fire had not had any power over the bodies of those men. The hair of their heads was not singed, their cloaks were not harmed, and no smell of fire had come upon them. 
-Dan 3:28 Nebuchadnezzar answered and said, "Blessed be the God of Shadrach, Meshach, and Abednego,who has sent his angel and delivered his servants, who trusted in him, and set aside the king's command, and yielded up their bodies rather than serve and worship any god except their own God. 
+Dan 3:28 Nebuchadnezzar answered and said, "Blessed be the God of Shadrach, Meshach, and Abednego, who has sent his angel and delivered his servants, who trusted in him, and set aside the king's command, and yielded up their bodies rather than serve and worship any god except their own God. 
 Dan 3:29 Therefore I make a decree: Any people, nation, or language that speaks anything against the God of Shadrach, Meshach, and Abednego shall be torn limb from limb, and their houses laid in ruins, for there is no other god who is able to rescue in this way." 
 Dan 3:30 Then the king promoted Shadrach, Meshach, and Abednego in the province of Babylon. 
 Dan 4:1 King Nebuchadnezzar to all peo- ples, nations, and languages, that dwell in all the earth: Peace be multiplied to you! 
@@ -22193,7 +22193,7 @@ Hos 7:13 Woe to them, for they have strayed from me! Destruction to them, for th
 Hos 7:14 They do not cry to me from the heart, but they wail upon their beds; for grain and wine they gash themselves; they rebel against me. 
 Hos 7:15 Although I trained and strengthened their arms, yet they devise evil against me. 
 Hos 7:16 They return, but not upwards; they are like a treacherous bow; their princes shall fall by the sword because of the insolence of their tongue. This shall be their derision in the land of Egypt. 
-Hos 8:1 Set the trumpet to your lips!One like a vulture is over the house of the LORD, because they have transgressed my covenant and rebelled against my law. 
+Hos 8:1 Set the trumpet to your lips! One like a vulture is over the house of the LORD, because they have transgressed my covenant and rebelled against my law. 
 Hos 8:2 To me they cry, My God, we- Israel- know you. 
 Hos 8:3 Israel has spurned the good; the enemy shall pursue him. 
 Hos 8:4 They made kings, but not through me. They set up princes, but I knew it not. With their silver and gold they made idols for their own destruction. 
@@ -22207,7 +22207,7 @@ Hos 8:11 Because Ephraim has multiplied altars for sinning, they have become to 
 Hos 8:12 Were I to write for him my laws by the ten thousands, they would be regarded as a strange thing. 
 Hos 8:13 As for my sacrificial offerings, they sacrifice meat and eat it, but the LORD does not accept them. Now he will remember their iniquity and punish their sins; they shall return to Egypt. 
 Hos 8:14 For Israel has forgotten his Maker and built palaces, and Judah has multiplied fortified cities; so I will send a fire upon his cities, and it shall devour her strongholds. 
-Hos 9:1 Rejoice not, O Israel!Exult not like the peoples; for you have played the whore, forsaking your God. You have loved a prostitute's wages on all threshing floors. 
+Hos 9:1 Rejoice not, O Israel! Exult not like the peoples; for you have played the whore, forsaking your God. You have loved a prostitute's wages on all threshing floors. 
 Hos 9:2 Threshing floor and wine vat shall not feed them, and the new wine shall fail them. 
 Hos 9:3 They shall not remain in the land of the LORD, but Ephraim shall return to Egypt, and they shall eat unclean food in Assyria. 
 Hos 9:4 They shall not pour drink offerings of wine to the LORD, and their sacrifices shall not please him. It shall be like mourners' bread to them; all who eat of it shall be defiled; for their bread shall be for their hunger only; it shall not come to the house of the LORD. 
@@ -22310,7 +22310,7 @@ Joe 1:17 The seed shrivels under the clods; the storehouses are desolate; the gr
 Joe 1:18 How the beasts groan! The herds of cattle are perplexed because there is no pasture for them; even the flocks of sheep suffer. 
 Joe 1:19 To you, O LORD, I call. For fire has devoured the pastures of the wilderness, and flame has burned all the trees of the field. 
 Joe 1:20 Even the beasts of the field pant for you because the water brooks are dried up, and fire has devoured the pastures of the wilderness. 
-Joe 2:1 Blow a trumpet in Zion;sound an alarm on my holy mountain! Let all the inhabitants of the land tremble, for the day of the LORD is coming; it is near, 
+Joe 2:1 Blow a trumpet in Zion; sound an alarm on my holy mountain! Let all the inhabitants of the land tremble, for the day of the LORD is coming; it is near, 
 Joe 2:2 a day of darkness and gloom, a day of clouds and thick darkness! Like blackness there is spread upon the mountains a great and powerful people; their like has never been before, nor will be again after them through the years of all generations. 
 Joe 2:3 Fire devours before them, and behind them a flame burns. The land is like the garden of Eden before them, but behind them a desolate wilderness, and nothing escapes them. 
 Joe 2:4 Their appearance is like the appearance of horses, and like war horses they run. 
@@ -22607,10 +22607,10 @@ Mic 2:10 Arise and go, for this is no place to rest, because of uncleanness that
 Mic 2:11 If a man should go about and utter wind and lies, saying, "I will preach to you of wine and strong drink," he would be the preacher for this people! 
 Mic 2:12 I will surely assemble all of you, O Jacob; I will gather the remnant of Israel; I will set them together like sheep in a fold, like a flock in its pasture, a noisy multitude of men. 
 Mic 2:13 He who opens the breach goes up before them; they break through and pass the gate, going out by it. Their king passes on before them, the LORD at their head. 
-Mic 3:1 And I said:Hear, you heads of Jacob and rulers of the house of Israel! Is it not for you to know justice?- 
+Mic 3:1 And I said: Hear, you heads of Jacob and rulers of the house of Israel! Is it not for you to know justice?- 
 Mic 3:2 you who hate the good and love the evil, who tear the skin from off my people and their flesh from off their bones, 
 Mic 3:3 who eat the flesh of my people, and flay their skin from off them, and break their bones in pieces and chop them up like meat in a pot, like flesh in a cauldron. 
-Mic 3:4 Then they will cry to the LORD, but he will not answer them; he will hide his face from them at that time,because they have made their deeds evil. 
+Mic 3:4 Then they will cry to the LORD, but he will not answer them; he will hide his face from them at that time, because they have made their deeds evil. 
 Mic 3:5 Thus says the LORD concerning the prophets who lead my people astray, who cry "Peace" when they have something to eat, but declare war against him who puts nothing into their mouths. 
 Mic 3:6 Therefore it shall be night to you, without vision, and darkness to you, without divination. The sun shall go down on the prophets, and the day shall be black over them; 
 Mic 3:7 the seers shall be disgraced, and the diviners put to shame; they shall all cover their lips, for there is no answer from God. 
@@ -22647,7 +22647,7 @@ Mic 5:12 and I will cut off sorceries from your hand, and you shall have no more
 Mic 5:13 and I will cut off your carved images and your pillars from among you, and you shall bow down no more to the work of your hands; 
 Mic 5:14 and I will root out your Asherah images from among you and destroy your cities. 
 Mic 5:15 And in anger and wrath I will execute vengeance on the nations that did not obey. 
-Mic 6:1 Hear what the LORD says:Arise, plead your case before the mountains, and let the hills hear your voice. 
+Mic 6:1 Hear what the LORD says: Arise, plead your case before the mountains, and let the hills hear your voice. 
 Mic 6:2 Hear, you mountains, the indictment of the LORD, and you enduring foundations of the earth, for the LORD has an indictment against his people, and he will contend with Israel. 
 Mic 6:3 "O my people, what have I done to you? How have I wearied you? Answer me! 
 Mic 6:4 For I brought you up from the land of Egypt and redeemed you from the house of slavery, and I sent before you Moses, Aaron, and Miriam. 
@@ -22711,7 +22711,7 @@ Nah 2:10 Desolate! Desolation and ruin! Hearts melt and knees tremble; anguish i
 Nah 2:11 Where is the lions' den, the feeding place of the young lions, where the lion and lioness went, where his cubs were, with none to disturb? 
 Nah 2:12 The lion tore enough for his cubs and strangled prey for his lionesses; he filled his caves with prey and his dens with torn flesh. 
 Nah 2:13 Behold, I am against you, declares the LORD of hosts, and I will burn your chariots in smoke, and the sword shall devour your young lions. I will cut off your prey from the earth, and the voice of your messengers shall no longer be heard. 
-Nah 3:1 Woe to the bloody city,all full of lies and plunder- no end to the prey! 
+Nah 3:1 Woe to the bloody city, all full of lies and plunder- no end to the prey! 
 Nah 3:2 The crack of the whip, and rumble of the wheel, galloping horse and bounding chariot! 
 Nah 3:3 Horsemen charging, flashing sword and glittering spear, hosts of slain, heaps of corpses, dead bodies without end- they stumble over the bodies! 
 Nah 3:4 And all for the countless whorings of the prostitute, graceful and of deadly charms, who betrays nations with her whorings, and peoples with her charms. 
@@ -22804,7 +22804,7 @@ Zep 1:15 A day of wrath is that day, a day of distress and anguish, a day of rui
 Zep 1:16 a day of trumpet blast and battle cry against the fortified cities and against the lofty battlements. 
 Zep 1:17 I will bring distress on mankind, so that they shall walk like the blind, because they have sinned against the LORD; their blood shall be poured out like dust, and their flesh like dung. 
 Zep 1:18 Neither their silver nor their gold shall be able to deliver them on the day of the wrath of the LORD. In the fire of his jealousy, all the earth shall be consumed; for a full and sudden end he will make of all the inhabitants of the earth. 
-Zep 2:1 Gather together, yes, gather,O shameless nation, 
+Zep 2:1 Gather together, yes, gather, O shameless nation, 
 Zep 2:2 before the decree takes effect- before the day passes away like chaff- before there comes upon you the burning anger of the LORD, before there comes upon you the day of the anger of the LORD. 
 Zep 2:3 Seek the LORD, all you humble of the land, who do his just commands; seek righteousness; seek humility; perhaps you may be hidden on the day of the anger of the LORD. 
 Zep 2:4 For Gaza shall be deserted, and Ashkelon shall become a desolation; Ashdod's people shall be driven out at noon, and Ekron shall be uprooted. 
@@ -24226,7 +24226,7 @@ Mar 1:9 In those days Jesus came from Nazareth of Galilee and was baptized by Jo
 Mar 1:10 And when he came up out of the water, immediately he saw the heavens opening and the Spirit descending on him like a dove. 
 Mar 1:11 And a voice came from heaven, "You are my beloved Son; with you I am well pleased." 
 Mar 1:12 The Spirit immediately drove him out into the wilderness. 
-Mar 1:13 And he was in the wilderness forty days, being tempted by Satan. And he was with the wild animals,and the angels were ministering to him. 
+Mar 1:13 And he was in the wilderness forty days, being tempted by Satan. And he was with the wild animals, and the angels were ministering to him. 
 Mar 1:14 Now after John was arrested, Jesus came into Galilee, proclaiming the gospel of God, 
 Mar 1:15 and saying, "The time is fulfilled, and the kingdom of God is at hand; repent and believe in the gospel." 
 Mar 1:16 Passing alongside the Sea of Galilee, he saw Simon and Andrew the brother of Simon casting a net into the sea, for they were fishermen. 
@@ -24689,7 +24689,7 @@ Mar 12:14 And they came and said to him, "Teacher, we know that you are true and
 Mar 12:15 But, knowing their hypocrisy, he said to them, "Why put me to the test? Bring me a denarius and let me look at it." 
 Mar 12:16 And they brought one. And he said to them, "Whose likeness and inscription is this?" They said to him, "Caesar's." 
 Mar 12:17 Jesus said to them, "Render to Caesar the things that are Caesar's, and to God the things that are God's." And they marveled at him. 
-Mar 12:18 And Sadducees came to him, who say that there is no resurrection. And they asked him a question,saying, 
+Mar 12:18 And Sadducees came to him, who say that there is no resurrection. And they asked him a question, saying, 
 Mar 12:19 "Teacher, Moses wrote for us that if a man's brother dies and leaves a wife, but leaves no child, the man must take the widow and raise up offspring for his brother. 
 Mar 12:20 There were seven brothers; the first took a wife, and when he died left no offspring. 
 Mar 12:21 And the second took her, and died, leaving no offspring. And the third likewise. 
@@ -25372,7 +25372,7 @@ Luk 10:7 And remain in the same house, eating and drinking what they provide, fo
 Luk 10:8 Whenever you enter a town and they receive you, eat what is set before you. 
 Luk 10:9 Heal the sick in it and say to them, 'The kingdom of God has come near to you.' 
 Luk 10:10 But whenever you enter a town and they do not receive you, go into its streets and say, 
-Luk 10:11 'Even the dust of your town that clings to our feet we wipe off against you. Nevertheless know this,that the kingdom of God has come near.' 
+Luk 10:11 'Even the dust of your town that clings to our feet we wipe off against you. Nevertheless know this, that the kingdom of God has come near.' 
 Luk 10:12 I tell you, it will be more bearable on that day for Sodom than for that town. 
 Luk 10:13 "Woe to you, Chorazin! Woe to you, Bethsaida! For if the mighty works done in you had been done in Tyre and Sidon, they would have repented long ago, sitting in sackcloth and ashes. 
 Luk 10:14 But it will be more bearable in the judgment for Tyre and Sidon than for you. 
@@ -25558,7 +25558,7 @@ Luk 14:3 And Jesus responded to the lawyers and Pharisees, saying, "Is it lawful
 Luk 14:4 But they remained silent. Then he took him and healed him and sent him away. 
 Luk 14:5 And he said to them, "Which of you, having a son or an ox that has fallen into a well on a Sabbath day, will not immediately pull him out?" 
 Luk 14:6 And they could not reply to these things. 
-Luk 14:7 Now he told a parable to those who were invited, when he noticed how they chose the places of honor,saying to them, 
+Luk 14:7 Now he told a parable to those who were invited, when he noticed how they chose the places of honor, saying to them, 
 Luk 14:8 "When you are invited by someone to a wedding feast, do not sit down in a place of honor, lest someone more distinguished than you be invited by him, 
 Luk 14:9 and he who invited you both will come and say to you, 'Give your place to this person,' and then you will begin with shame to take the lowest place. 
 Luk 14:10 But when you are invited, go and sit in the lowest place, so that when your host comes he may say to you, 'Friend, move up higher.' Then you will be honored in the presence of all who sit at table with you. 
@@ -26354,7 +26354,7 @@ Joh 7:24 Do not judge by appearances, but judge with right judgment."
 Joh 7:25 Some of the people of Jerusalem therefore said, "Is not this the man whom they seek to kill? 
 Joh 7:26 And here he is, speaking openly, and they say nothing to him! Can it be that the authorities really know that this is the Christ? 
 Joh 7:27 But we know where this man comes from, and when the Christ appears, no one will know where he comes from." 
-Joh 7:28 So Jesus proclaimed, as he taught in the temple, "You know me, and you know where I come from?But I have not come of my own accord. He who sent me is true, and him you do not know. 
+Joh 7:28 So Jesus proclaimed, as he taught in the temple, "You know me, and you know where I come from? But I have not come of my own accord. He who sent me is true, and him you do not know. 
 Joh 7:29 I know him, for I come from him, and he sent me." 
 Joh 7:30 So they were seeking to arrest him, but no one laid a hand on him, because his hour had not yet come. 
 Joh 7:31 Yet many of the people believed in him. They said, "When the Christ appears, will he do more signs than this man has done?" 
@@ -27033,7 +27033,7 @@ Act 4:9 if we are being examined today concerning a good deed done to a crippled
 Act 4:10 let it be known to all of you and to all the people of Israel that by the name of Jesus Christ of Nazareth, whom you crucified, whom God raised from the dead- by him this man is standing before you well. 
 Act 4:11 This Jesus is the stone that was rejected by you, the builders, which has become the cornerstone. 
 Act 4:12 And there is salvation in no one else, for there is no other name under heaven given among men by which we must be saved." 
-Act 4:13 Now when they saw the boldness of Peter and John, and perceived that they were uneducated,common men, they were astonished. And they recognized that they had been with Jesus. 
+Act 4:13 Now when they saw the boldness of Peter and John, and perceived that they were uneducated, common men, they were astonished. And they recognized that they had been with Jesus. 
 Act 4:14 But seeing the man who was healed standing beside them, they had nothing to say in opposition. 
 Act 4:15 But when they had commanded them to leave the council, they conferred with one another, 
 Act 4:16 saying, "What shall we do with these men? For that a notable sign has been performed through them is evident to all the inhabitants of Jerusalem, and we cannot deny it. 
@@ -28531,7 +28531,7 @@ Rom 16:27 to the only wise God be glory forevermore through Jesus Christ! Amen.
 1Co 8:3 But if anyone loves God, he is known by God. 
 1Co 8:4 Therefore, as to the eating of food offered to idols, we know that "an idol has no real existence," and that "there is no God but one." 
 1Co 8:5 For although there may be so-called gods in heaven or on earth- as indeed there are many "gods" and many "lords"- 
-1Co 8:6 yet for us there is one God, the Father, from whom are all things and for whom we exist, and one Lord,Jesus Christ, through whom are all things and through whom we exist. 
+1Co 8:6 yet for us there is one God, the Father, from whom are all things and for whom we exist, and one Lord, Jesus Christ, through whom are all things and through whom we exist. 
 1Co 8:7 However, not all possess this knowledge. But some, through former association with idols, eat food as really offered to an idol, and their conscience, being weak, is defiled. 
 1Co 8:8 Food will not commend us to God. We are no worse off if we do not eat, and no better off if we do. 
 1Co 8:9 But take care that this right of yours does not somehow become a stumbling block to the weak. 
@@ -28649,7 +28649,7 @@ Rom 16:27 to the only wise God be glory forevermore through Jesus Christ! Amen.
 1Co 12:14 For the body does not consist of one member but of many. 
 1Co 12:15 If the foot should say, "Because I am not a hand, I do not belong to the body," that would not make it any less a part of the body. 
 1Co 12:16 And if the ear should say, "Because I am not an eye, I do not belong to the body," that would not make it any less a part of the body. 
-1Co 12:17 If the whole body were an eye, where would be the sense of hearing? If the whole body were an ear,where would be the sense of smell? 
+1Co 12:17 If the whole body were an eye, where would be the sense of hearing? If the whole body were an ear, where would be the sense of smell? 
 1Co 12:18 But as it is, God arranged the members in the body, each one of them, as he chose. 
 1Co 12:19 If all were a single member, where would the body be? 
 1Co 12:20 As it is, there are many parts, yet one body. 
@@ -29611,7 +29611,7 @@ Col 4:18 I, Paul, write this greeting with my own hand. Remember my chains. Grac
 1Th 4:7 For God has not called us for impurity, but in holiness. 
 1Th 4:8 Therefore whoever disregards this, disregards not man but God, who gives his Holy Spirit to you. 
 1Th 4:9 Now concerning brotherly love you have no need for anyone to write to you, for you yourselves have been taught by God to love one another, 
-1Th 4:10 for that indeed is what you are doing to all the brothers throughout Macedonia. But we urge you,brothers, to do this more and more, 
+1Th 4:10 for that indeed is what you are doing to all the brothers throughout Macedonia. But we urge you, brothers, to do this more and more, 
 1Th 4:11 and to aspire to live quietly, and to mind your own affairs, and to work with your hands, as we instructed you, 
 1Th 4:12 so that you may live properly before outsiders and be dependent on no one. 
 1Th 4:13 But we do not want you to be uninformed, brothers, about those who are asleep, that you may not grieve as others do who have no hope. 
@@ -29652,7 +29652,8 @@ Col 4:18 I, Paul, write this greeting with my own hand. Remember my chains. Grac
 2Th 1:2 Grace to you and peace from God our Father and the Lord Jesus Christ. 
 2Th 1:3 We ought always to give thanks to God for you, brothers, as is right, because your faith is growing abundantly, and the love of every one of you for one another is increasing. 
 2Th 1:4 Therefore we ourselves boast about you in the churches of God for your steadfastness and faith in all your persecutions and in the afflictions that you are enduring. 
-2Th 1:5 This is evidence of the righteous judgment of God, that you may be considered worthy of the kingdom of God, for which you are also suffering2Th 1:6 since indeed God considers it just to repay with affliction those who afflict you, 
+2Th 1:5 This is evidence of the righteous judgment of God, that you may be considered worthy of the kingdom of God, for which you are also suffering
+2Th 1:6 since indeed God considers it just to repay with affliction those who afflict you, 
 2Th 1:7 and to grant relief to you who are afflicted as well as to us, when the Lord Jesus is revealed from heaven with his mighty angels 
 2Th 1:8 in flaming fire, inflicting vengeance on those who do not know God and on those who do not obey the gospel of our Lord Jesus. 
 2Th 1:9 They will suffer the punishment of eternal destruction, away from the presence of the Lord and from the glory of his might, 
@@ -30372,7 +30373,7 @@ Jam 5:17 Elijah was a man with a nature like ours, and he prayed fervently that 
 Jam 5:18 Then he prayed again, and heaven gave rain, and the earth bore its fruit. 
 Jam 5:19 My brothers, if anyone among you wanders from the truth and someone brings him back, 
 Jam 5:20 let him know that whoever brings back a sinner from his wandering will save his soul from death and will cover a multitude of sins. 
-1Pe 1:1 Peter, an apostle of Jesus Christ,To those who are elect exiles of the dispersion in Pontus, Galatia, Cap-padocia, Asia, and Bithynia, 
+1Pe 1:1 Peter, an apostle of Jesus Christ, To those who are elect exiles of the dispersion in Pontus, Galatia, Cap-padocia, Asia, and Bithynia, 
 1Pe 1:2 accord ing to the foreknowledge of God the Father, in the sanctification of the Spir-it, for obedience to Jesus Christ and for sprinkling with his blood: May grace and peace be multiplied to you. 
 1Pe 1:3 Blessed be the God and Father of our Lord Jesus Christ! According to his great mercy, he has caused us to be born again to a living hope through the resurrection of Jesus Christ from the dead, 
 1Pe 1:4 to an inheritance that is imperishable, undefiled, and unfading, kept in heaven for you, 
@@ -30504,7 +30505,8 @@ Jam 5:20 let him know that whoever brings back a sinner from his wandering will 
 2Pe 2:4 For if God did not spare angels when they sinned, but cast them into hell and committed them to chains of gloomy darkness to be kept until the judgment; 
 2Pe 2:5 if he did not spare the ancient world, but preserved Noah, a herald of righteousness, with seven others, when he brought a flood upon the world of the ungodly; 
 2Pe 2:6 if by turning the cities of Sodom and Gomorrah to ashes he condemned them to extinction, making them an example of what is going to happen to the ungodly; 
-2Pe 2:7 and if he rescued righteous Lot, greatly distressed by the sensual conduct of the wicked2Pe 2Pe 2:8 (for as that righteous man lived among them day after day, he was tormenting his righ teous soul over their lawless deeds that he saw and heard); 
+2Pe 2:7 and if he rescued righteous Lot, greatly distressed by the sensual conduct of the wicked
+2Pe 2:8 (for as that righteous man lived among them day after day, he was tormenting his righ teous soul over their lawless deeds that he saw and heard); 
 2Pe 2:9 then the Lord knows how to rescue the godly from trials, and to keep the unrighteous under punishment until the day of judgment, 
 2Pe 2:10 and especially those who indulge in the lust of defiling passion and despise authority. Bold and willful, they do not tremble as they blaspheme the glorious ones, 
 2Pe 2:11 whereas angels, though greater in might and power, do not pronounce a blasphemous judgment against them before the Lord. 
